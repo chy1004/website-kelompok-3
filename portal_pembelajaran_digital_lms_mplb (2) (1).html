@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran Digital - LMS MPLB</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0f2461',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eff6ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        
+        .hero-banner-bg {
+            background: linear-gradient(125deg, #0c266c 0%, #1d4ed8 48%, #3b82f6 82%, #93c5fd 100%);
+        }
+
+        .paper-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 20px 45px -10px rgba(15, 36, 97, 0.35);
+        }
+
+        .masking-tape {
+            background: rgba(241, 245, 249, 0.85);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            border-left: 2px dashed rgba(148, 163, 184, 0.4);
+            border-right: 2px dashed rgba(148, 163, 184, 0.4);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+    <!-- ================= TOP NAVBAR DENGAN TOMBOL GARIS TIGA DI KIRI ================= -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-royal-950 via-royal-900 to-royal-800 text-white shadow-lg border-b border-blue-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Kiri: Tombol Panel Garis Tiga + Identitas Portal -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button id="menuToggleBtn" onclick="toggleSidebar()" aria-label="Buka Menu Navigasi"
+                    class="group relative flex items-center justify-center w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition-all border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-300"
+                    title="Menu Navigasi LMS">
+                    <!-- Ikon Garis Tiga (Hamburger Menu) -->
+                    <div class="flex flex-col items-center justify-center gap-1.5 w-5">
+                        <span class="w-full h-0.5 rounded-full bg-white group-hover:bg-blue-200 transition-colors"></span>
+                        <span class="w-full h-0.5 rounded-full bg-white group-hover:bg-blue-200 transition-colors"></span>
+                        <span class="w-full h-0.5 rounded-full bg-white group-hover:bg-blue-200 transition-colors"></span>
+                    </div>
+                </button>
+
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('beranda')">
+                    <div class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 items-center justify-center shadow-md border border-blue-300/40">
+                        <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-sm sm:text-base tracking-wide text-white">LMS MPLB DIGITAL</span>
+                            <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-500/30 text-blue-100 rounded-full border border-blue-400/30">Fase E • Kelas X</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-blue-200 line-clamp-1">Manajemen Perkantoran dan Layanan Bisnis</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: Quick Tab Pills (Desktop) & Progress Siswa -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <nav class="hidden lg:flex items-center gap-1 bg-royal-950/60 p-1 rounded-xl border border-blue-700/40">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow">Beranda</button>
+                    <button onclick="navigateTo('team')" data-nav="team" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white hover:bg-white/10">Team Penyusun</button>
+                    <button onclick="navigateTo('pengantar')" data-nav="pengantar" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white hover:bg-white/10">Pengantar</button>
+                    <button onclick="navigateTo('sumber')" data-nav="sumber" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white hover:bg-white/10">Sumber Belajar</button>
+                    <button onclick="navigateTo('penutup')" data-nav="penutup" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white hover:bg-white/10">Penutup</button>
+                </nav>
+
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+                    <i class="fa-solid fa-award text-amber-300 text-sm"></i>
+                    <span class="text-xs font-semibold text-blue-100 hidden sm:inline">Progres:</span>
+                    <span id="progressBadge" class="text-xs font-extrabold text-white">20%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= OVERLAY & DRAWER PANEL GARIS TIGA DI KIRI ================= -->
+    <div id="sidebarOverlay" onclick="closeSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+
+    <aside id="leftDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-gradient-to-b from-royal-950 via-royal-900 to-royal-950 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl border-r border-blue-700/40 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-blue-800/60 flex items-center justify-between bg-royal-950/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg border border-blue-400/40">
+                    <i class="fa-solid fa-bars text-white text-base"></i>
+                </div>
+                <div>
+                    <h2 class="font-display font-bold text-base text-white">Menu Utama LMS</h2>
+                </div>
+            </div>
+            <button onclick="closeSidebar()" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-500/80 flex items-center justify-center text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Menu Items (Tanpa Penomoran, Tanpa Keterangan, dengan Grup Sumber Belajar yang Dapat Diciutkan) -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-2">
+            <button onclick="navigateTo('beranda'); closeSidebar();" data-drawer="beranda"
+                class="drawer-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all bg-blue-600 text-white shadow-md">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </div>
+                <span class="font-bold text-sm">Beranda</span>
+            </button>
+
+            <button onclick="navigateTo('team'); closeSidebar();" data-drawer="team"
+                class="drawer-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all text-blue-100 hover:bg-white/10">
+                <div class="w-9 h-9 rounded-lg bg-blue-800/70 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-users text-sm text-blue-300"></i>
+                </div>
+                <span class="font-bold text-sm">Team Penyusun</span>
+            </button>
+
+            <button onclick="navigateTo('pengantar'); closeSidebar();" data-drawer="pengantar"
+                class="drawer-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all text-blue-100 hover:bg-white/10">
+                <div class="w-9 h-9 rounded-lg bg-blue-800/70 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-compass text-sm text-blue-300"></i>
+                </div>
+                <span class="font-bold text-sm">Pengantar</span>
+            </button>
+
+            <!-- Grup Sumber Belajar yang Dapat Diciutkan (Accordion) -->
+            <div class="rounded-xl overflow-hidden">
+                <button onclick="toggleSumberGroup()" data-drawer="sumber"
+                    class="drawer-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-left transition-all text-blue-100 hover:bg-white/10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-lg bg-blue-800/70 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-book-open-reader text-sm text-blue-300"></i>
+                        </div>
+                        <span class="font-bold text-sm">Sumber Belajar</span>
+                    </div>
+                    <i id="sumberChevron" class="fa-solid fa-chevron-down text-xs text-blue-300 transition-transform duration-200"></i>
+                </button>
+
+                <!-- Submenu Handout - Multimedia Interaktif -->
+                <div id="sumberSubmenu" class="hidden pl-6 pr-2 pt-1.5 pb-2 space-y-1 bg-royal-950/40 rounded-b-xl mt-1 border-l-2 border-blue-500/40 ml-4">
+                    <button onclick="openSumberFromDrawer('handout')" class="drawer-subitem w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-semibold text-blue-200 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-file-lines w-4 text-center text-blue-400"></i>
+                        <span>Handout</span>
+                    </button>
+                    <button onclick="openSumberFromDrawer('lkpd')" class="drawer-subitem w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-semibold text-blue-200 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-clipboard-question w-4 text-center text-blue-400"></i>
+                        <span>LKPD</span>
+                    </button>
+                    <button onclick="openSumberFromDrawer('modul')" class="drawer-subitem w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-semibold text-blue-200 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-book w-4 text-center text-blue-400"></i>
+                        <span>Modul</span>
+                    </button>
+                    <button onclick="openSumberFromDrawer('storyboard')" class="drawer-subitem w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-semibold text-blue-200 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-film w-4 text-center text-blue-400"></i>
+                        <span>Storyboard</span>
+                    </button>
+                    <button onclick="openSumberFromDrawer('mpi')" class="drawer-subitem w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-semibold text-blue-200 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-photo-film w-4 text-center text-blue-400"></i>
+                        <span>Multimedia Interaktif</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('penutup'); closeSidebar();" data-drawer="penutup"
+                class="drawer-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all text-blue-100 hover:bg-white/10">
+                <div class="w-9 h-9 rounded-lg bg-blue-800/70 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-flag-checkered text-sm text-blue-300"></i>
+                </div>
+                <span class="font-bold text-sm">Penutup</span>
+            </button>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-4 border-t border-blue-800/60 bg-royal-950/70">
+            <div class="bg-blue-900/50 rounded-xl p-3 border border-blue-700/40">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-blue-200 font-medium">Status Eksplorasi Menu</span>
+                    <span id="drawerProgressText" class="font-bold text-white">1 / 5 Menu</span>
+                </div>
+                <div class="w-full h-2 bg-royal-950 rounded-full overflow-hidden">
+                    <div id="drawerProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+            </div>
+            <p class="text-[11px] text-center text-blue-300/80 mt-3">S1 Pendidikan Administrasi Perkantoran • UM 2026</p>
+        </div>
+    </aside>
+
+    <!-- ================= BANNER HEADER UTAMA (SESUAI DESAIN BERANDA) ================= -->
+    <section class="hero-banner-bg relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b-4 border-blue-300/40 shadow-inner">
+        <!-- Dekorasi Cahaya & Awan Biru Lembut -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-10 right-10 w-80 h-80 bg-sky-200/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-40 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Ilustrasi Siswa Kiri (Membaca Buku) -->
+                <div class="hidden md:flex flex-col items-center justify-end w-44 shrink-0 animate-float">
+                    <div class="relative bg-white/15 backdrop-blur-md p-4 rounded-3xl border border-white/25 shadow-xl text-center">
+                        <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-b from-sky-100 to-blue-200 flex items-center justify-center shadow-inner mb-2">
+                            <!-- Ilustrasi SVG Siswa SMK Membaca -->
+                            <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="30" r="14" fill="#FDBA74"/>
+                                <path d="M36 27C36 18 42 13 50 13C58 13 64 18 64 27C64 23 58 21 50 21C42 21 36 23 36 27Z" fill="#1E293B"/>
+                                <path d="M30 72C30 56 38 48 50 48C62 48 70 56 70 72H30Z" fill="#FFFFFF"/>
+                                <path d="M47 48L50 66L53 48H47Z" fill="#3B82F6"/>
+                                <path d="M26 64L48 70V84L26 78V64Z" fill="#F59E0B"/>
+                                <path d="M74 64L52 70V84L74 78V64Z" fill="#FBBF24"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-white tracking-wide bg-royal-900/60 px-2.5 py-1 rounded-full">Siswa Aktif MPLB</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Kertas Utama di Tengah (Tanpa tombol pintas di bawah judul) -->
+                <div class="paper-card relative flex-1 w-full rounded-2xl sm:rounded-3xl px-6 py-8 sm:px-12 sm:py-10 text-center border border-white">
+                    <!-- Efek Selotip Kertas (Masking Tape) -->
+                    <div class="masking-tape hidden sm:block absolute -top-3 right-10 w-24 h-7 transform rotate-28 rounded-xs"></div>
+                    <div class="masking-tape hidden sm:block absolute -bottom-3 left-8 w-20 h-6 transform -rotate-12 rounded-xs"></div>
+
+                    <p class="text-slate-700 font-serif sm:font-sans font-medium text-base sm:text-xl mb-2 tracking-wide">
+                        Portal Pembelajaran Digital
+                    </p>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-royal-950 leading-tight tracking-tight uppercase mb-3">
+                        PROFIL PEKERJAAN/PROFESI DAN PELUANG USAHA
+                    </h1>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal-900 font-semibold text-sm sm:text-lg">
+                        <span>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</span>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Siswi Kanan -->
+                <div class="hidden md:flex flex-col items-center justify-end w-44 shrink-0 animate-float" style="animation-delay: 1.5s;">
+                    <div class="relative bg-white/15 backdrop-blur-md p-4 rounded-3xl border border-white/25 shadow-xl text-center">
+                        <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-b from-sky-100 to-blue-200 flex items-center justify-center shadow-inner mb-2">
+                            <!-- Ilustrasi SVG Siswi SMK -->
+                            <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 34C32 20 40 13 50 13C60 13 68 20 68 34V48H32V34Z" fill="#451A03"/>
+                                <circle cx="50" cy="31" r="13" fill="#FED7AA"/>
+                                <path d="M31 72C31 56 39 48 50 48C61 48 69 56 69 72H31Z" fill="#FFFFFF"/>
+                                <path d="M47 48L50 65L53 48H47Z" fill="#0284C7"/>
+                                <rect x="34" y="68" width="32" height="12" rx="3" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-white tracking-wide bg-royal-900/60 px-2.5 py-1 rounded-full">Siap Berkarya</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTENT CONTAINER ================= -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-h-[60vh]">
+
+        <!-- ==================== 1. HALAMAN BERANDA ==================== -->
+        <section id="section-beranda" class="page-section fade-in space-y-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-royal-900 to-blue-700 px-6 py-4 flex items-center justify-between text-white">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-lg sm:text-xl">Beranda Pembelajaran</h2>
+                    </div>
+                    <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Selamat Datang</span>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
+                    <div class="inline-block px-4 py-1.5 rounded-xl bg-blue-50 text-royal-900 font-bold text-base sm:text-lg border border-blue-200">
+                        Assalamu’alaikum warahmatullahi wabarakatuh.
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-royal-950">
+                        Halo, Murid-Murid Hebat MPLB! 👋
+                    </h3>
+
+                    <p>
+                        Selamat datang di <strong>Learning Management System (LMS) Manajemen Perkantoran dan Layanan Bisnis (MPLB)</strong>. LMS ini hadir sebagai sarana pembelajaran digital yang dapat membantu kalian memperluas wawasan, mengasah keterampilan, serta membangun sikap dan karakter yang dibutuhkan dalam dunia kerja.
+                    </p>
+
+                    <p>
+                        Gunakan kesempatan belajar ini sebaik mungkin dengan mengikuti setiap materi, mengerjakan tugas, mencoba kuis, dan menyelesaikan proyek yang telah disediakan. Tetaplah aktif, berani mengeksplorasi hal baru, dan jangan ragu untuk bertanya ketika menemukan kesulitan. Setiap proses yang kalian lalui merupakan langkah untuk menjadi pribadi yang lebih baik.
+                    </p>
+
+                    <!-- Kotak Kutipan Motivasi -->
+                    <div class="my-6 bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 border-l-4 border-blue-600 rounded-2xl p-6 shadow-xs">
+                        <div class="flex items-center gap-2 text-blue-700 font-bold text-base mb-2">
+                            <span>✨ Ingatlah:</span>
+                        </div>
+                        <blockquote class="italic font-semibold text-royal-950 text-lg sm:text-xl leading-relaxed">
+                            "Keberhasilan bukan tentang siapa yang paling cepat mencapai tujuan, melainkan siapa yang terus berusaha, belajar dari kesalahan, dan tidak berhenti melangkah."
+                        </blockquote>
+                    </div>
+
+                    <p>
+                        Mari ciptakan pengalaman belajar yang menyenangkan dengan semangat disiplin, kreatif, mandiri, dan saling mendukung. Jadikan setiap pembelajaran sebagai bekal untuk meraih masa depan yang lebih baik.
+                    </p>
+
+                    <p class="font-bold text-royal-900 text-lg sm:text-xl">
+                        Selamat belajar, terus berkarya, dan raihlah prestasi terbaik kalian! 🚀📚
+                    </p>
+
+                    <div class="pt-2">
+                        <span class="inline-block px-4 py-1.5 rounded-xl bg-blue-50 text-royal-900 font-bold text-base sm:text-lg border border-blue-200">
+                            Wassalamu’alaikum warahmatullahi wabarakatuh.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Navigasi Cepat di Bawah Beranda -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="navigateTo('team')" class="group bg-white hover:bg-blue-600 p-5 rounded-2xl border border-blue-100 shadow-xs hover:shadow-lg transition-all text-left">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 group-hover:bg-white/20 text-blue-700 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                        <i class="fa-solid fa-users text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-royal-950 group-hover:text-white text-base">Team Penyusun</h4>
+                    <p class="text-xs text-slate-500 group-hover:text-blue-100 mt-1">Kenali 3 penyusun modul & media MPLB</p>
+                </button>
+
+                <button onclick="navigateTo('pengantar')" class="group bg-white hover:bg-blue-600 p-5 rounded-2xl border border-blue-100 shadow-xs hover:shadow-lg transition-all text-left">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 group-hover:bg-white/20 text-blue-700 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-royal-950 group-hover:text-white text-base">Pengantar & Petunjuk</h4>
+                    <p class="text-xs text-slate-500 group-hover:text-blue-100 mt-1">Prasyarat & alur penggunaan LMS</p>
+                </button>
+
+                <button onclick="navigateTo('sumber')" class="group bg-white hover:bg-blue-600 p-5 rounded-2xl border border-blue-100 shadow-xs hover:shadow-lg transition-all text-left">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 group-hover:bg-white/20 text-blue-700 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                        <i class="fa-solid fa-laptop-file text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-royal-950 group-hover:text-white text-base">Sumber Belajar</h4>
+                    <p class="text-xs text-slate-500 group-hover:text-blue-100 mt-1">Handout, LKPD, Modul, Storyboard & MPI</p>
+                </button>
+
+                <button onclick="navigateTo('penutup')" class="group bg-white hover:bg-blue-600 p-5 rounded-2xl border border-blue-100 shadow-xs hover:shadow-lg transition-all text-left">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 group-hover:bg-white/20 text-blue-700 group-hover:text-white flex items-center justify-center mb-3 transition-colors">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-royal-950 group-hover:text-white text-base">Penutup & Refleksi</h4>
+                    <p class="text-xs text-slate-500 group-hover:text-blue-100 mt-1">Pesan penutup & apresiasi belajar</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. HALAMAN TEAM PENYUSUN ==================== -->
+        <section id="section-team" class="page-section hidden fade-in space-y-6">
+            <div class="bg-gradient-to-r from-royal-900 to-blue-700 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Profil Pengembang</span>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Team Penyusun Pembelajaran MPLB</h2>
+                <p class="text-blue-100 text-sm sm:text-base mt-1">Disusun berdasarkan urutan abjad oleh Mahasiswa S1 Pendidikan Administrasi Perkantoran, Universitas Negeri Malang.</p>
+            </div>
+
+            <!-- Grid 3 Penyusun Sesuai Abjad (1. Cahyana, 2. Dela, 3. Dinar) -->
+            <div class="space-y-8">
+
+                <!-- 1. CAHYANA DEWI RATNA CANTIKA (Penyusun 1) -->
+                <article class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Kolom Foto & Identitas -->
+                        <div class="lg:w-80 bg-gradient-to-b from-royal-900 via-blue-800 to-blue-700 p-6 sm:p-8 text-white flex flex-col items-center text-center justify-center shrink-0">
+                            <div class="relative mb-4">
+                                <div class="w-40 h-48 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl bg-red-600">
+                                    <img src="data:image/jpeg;base64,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" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/320x400/1e40af/ffffff?text=Cahyana+Dewi';"
+                                         alt="Foto Cahyana Dewi Ratna Cantika" 
+                                         class="w-full h-full object-cover object-top">
+                                </div>
+                                <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-400 text-royal-950 font-extrabold text-xs shadow-md whitespace-nowrap">
+                                    Penyusun 01
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl mt-2 leading-snug">CAHYANA DEWI RATNA CANTIKA</h3>
+                            <p class="text-blue-200 text-xs mt-1 font-medium">Topik: Kewirausahaan & Pengembangan Ide Usaha</p>
+                            <div class="mt-4 pt-4 border-t border-white/20 w-full text-xs text-blue-100">
+                                S1 Pendidikan Administrasi Perkantoran<br>Universitas Negeri Malang
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kalimat Perkenalan -->
+                        <div class="flex-1 p-6 sm:p-8 space-y-4 text-slate-700 leading-relaxed">
+                            <p class="font-bold text-royal-900">Assalamu’alaikum warahmatullahi wabarakatuh.</p>
+                            <p class="font-bold text-lg text-royal-950">Halo, Murid-Murid Hebat MPLB! 👋</p>
+                            <p>Selamat datang di pembelajaran Manajemen Perkantoran dan Layanan Bisnis (MPLB).</p>
+                            <p>
+                                Perkenalkan, saya <strong>Cahyana Dewi</strong>. Melalui pembelajaran ini, saya akan mengajak kalian untuk mengenal dunia kewirausahaan dan memahami bagaimana sebuah ide dapat dikembangkan menjadi peluang usaha. Harapannya, pembelajaran ini dapat menambah wawasan serta menumbuhkan kreativitas dan semangat berwirausaha dalam diri kalian.
+                            </p>
+                            <p>
+                                Jangan takut untuk memiliki ide, mencoba sesuatu yang baru, ataupun menghadapi tantangan. Setiap pengalaman dapat menjadi pelajaran berharga untuk mengembangkan kemampuan diri.
+                            </p>
+                            <div class="bg-blue-50 border-l-4 border-blue-600 rounded-xl p-4 my-2">
+                                <p class="font-bold text-blue-800 text-sm mb-1">✨ Ingatlah:</p>
+                                <p class="italic font-medium text-royal-950">
+                                    "Jangan menunggu semuanya sempurna untuk memulai. Sebab, pengalaman dan keberhasilan sering kali berawal dari satu langkah kecil yang berani dilakukan."
+                                </p>
+                            </div>
+                            <p class="font-semibold text-royal-900">
+                                Selamat belajar dan semoga kalian semakin termotivasi untuk menjadi generasi yang kreatif, mandiri, dan berjiwa wirausaha!
+                            </p>
+                            <p class="font-bold text-royal-900">Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. DELA ANGGRAYNI (Penyusun 2) -->
+                <article class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Kolom Foto & Identitas -->
+                        <div class="lg:w-80 bg-gradient-to-b from-royal-900 via-blue-800 to-blue-700 p-6 sm:p-8 text-white flex flex-col items-center text-center justify-center shrink-0">
+                            <div class="relative mb-4">
+                                <div class="w-40 h-48 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl bg-red-600">
+                                    <img src="data:image/jpeg;base64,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" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/320x400/1d4ed8/ffffff?text=Dela+Anggrayni';"
+                                         alt="Foto Dela Anggrayni" 
+                                         class="w-full h-full object-cover object-top">
+                                </div>
+                                <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-400 text-royal-950 font-extrabold text-xs shadow-md whitespace-nowrap">
+                                    Penyusun 02
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl mt-2 leading-snug">DELA ANGGRAYNI</h3>
+                            <p class="text-blue-200 text-xs mt-1 font-medium">Topik: Peluang Usaha Perkantoran & Layanan Bisnis</p>
+                            <div class="mt-4 pt-4 border-t border-white/20 w-full text-xs text-blue-100">
+                                S1 Pendidikan Administrasi Perkantoran<br>Universitas Negeri Malang
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kalimat Perkenalan -->
+                        <div class="flex-1 p-6 sm:p-8 space-y-4 text-slate-700 leading-relaxed">
+                            <p class="font-bold text-royal-900">Assalamu’alaikum warahmatullahi wabarakatuh.</p>
+                            <p class="font-bold text-lg text-royal-950">Halo, Murid-Murid Hebat MPLB! 👋</p>
+                            <p>Selamat datang di pembelajaran Manajemen Perkantoran dan Layanan Bisnis (MPLB).</p>
+                            <p>
+                                Perkenalkan, saya <strong>Dela Anggrayni</strong>. Pada pembelajaran kali ini, kita akan mengenal lebih jauh berbagai peluang usaha, khususnya di bidang perkantoran dan layanan bisnis. Kalian akan diajak untuk melihat berbagai kesempatan usaha yang ada di sekitar serta memahami hal-hal yang perlu diperhatikan dalam mengembangkan sebuah ide bisnis.
+                            </p>
+                            <p>
+                                Ikuti pembelajaran dengan rasa ingin tahu dan pikiran terbuka. Siapa tahu, dari hal-hal sederhana yang kalian pelajari, muncul ide kreatif yang dapat dikembangkan menjadi sebuah usaha.
+                            </p>
+                            <div class="bg-blue-50 border-l-4 border-blue-600 rounded-xl p-4 my-2">
+                                <p class="font-bold text-blue-800 text-sm mb-1">✨ Ingatlah:</p>
+                                <p class="italic font-medium text-royal-950">
+                                    "Peluang tidak selalu datang dengan sendirinya, terkadang kita perlu jeli melihat kesempatan dan berani mengambil langkah untuk menciptakannya."
+                                </p>
+                            </div>
+                            <p class="font-semibold text-royal-900">
+                                Selamat belajar, teruslah berpikir kreatif, dan jangan takut untuk mencoba!
+                            </p>
+                            <p class="font-bold text-royal-900">Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. DINAR DINATALIA CHOIRIL SUSANTO (Penyusun 3) -->
+                <article class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Kolom Foto & Identitas -->
+                        <div class="lg:w-80 bg-gradient-to-b from-royal-900 via-blue-800 to-blue-700 p-6 sm:p-8 text-white flex flex-col items-center text-center justify-center shrink-0">
+                            <div class="relative mb-4">
+                                <div class="w-40 h-48 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl bg-red-600">
+                                    <img src="data:image/jpeg;base64,/9j/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAHgAtADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDHxR2pKWuA+xDpR3opaQC9qQUUUAL0oNJQKAFooo780AHalpM0UAFLSZ9aKAFoNJmj8aYC/wBKWkopALRSUuaAAUUZ9qKAFo7UlFMYtANJRSAWlzSUtAAKKKKAFBopKWgAzRR2ooAWikpc0ALRSUZ5oAWikzRQAufajPFGeKKACjNGeaKADNH4UUZoGLzSe1FFAhc0Z9qT+dGaAFopKKBig0lFFAC96SjNFABmiiigAoozRQAUUUGgAozRRQAUDrRniigAooooAKKKSgBaKTNJ1oAdRmm0c0AKT7UZHcUlH4UABI9KMj0opKBC5HYCjI9BScUtACZ46UZ5oozQAd6M0Zo75oAKKKTPNACj6UcHtQKKAAj2o9qQ0CgCLvR9aSigQtHNFFAC0UlAoAWkzxRS5oAM0UUn1oAWik75paAF70UlL2oASlpKBTAXtRRRQAUvekozSAWjk0go4oGOz70dabS0ALRR3ooAM0tJRQAo6UCk7UtACiiiigAz60tJRQAtFJS0AFFFFABRRRQAcdaUmk/GloAKOKKKAClyKQe9FAC0UfzooAKKKSgAooooGFFFFAC0lFFAB3paSigBaKSigBaSjrRQAUUlFACk0c0naigBaM0n4UUAFGaKM+1ABnjNFFFABmj60Uh+tACk+9FIcUd6AA0Unaj2oELR60gNH40ALRSdqSgBaKSigBaKTvRQAtANJRxQAvGKWm0tAENFFGaBBS96SigBaKKSgBaKKKADtR2oooAXNFJRQAtGaM0UAFFFFMApc0lFIBc0UlLQAUDmiigYdqWkxS0AFL2pKWgAoooFAB+FLSZpaAAUtIOlFAC0UUCgAzRRRQAtFFFABRRRQAtFAFT29pPdPsgiZ/p2+vpTSb2JlOMVduyIaK6C28JX0nMzJCPrk1pReDrfH727kJ77QB/OtFSl2OSWPoRdr39NTjaMV3I8I2AGPMn/AO+hTH8H2ZHyTzKfcg0/YSM1mdG/X7jiaK6e48HXCjNvcxv7MCKyLvRr+05ltmKjqV5H/wBaodOSOinjKNTRSX5fmZ9JSkEdRQag6UxKKMUUDCjNJS9qAEpe9FJQAtFHej2oASjNFFABR2oFFABRRk0c0ABooo70AFFGaKACijiigANJRRmgAoooP1oAOaKD9aSgBSaTI70dO1BoEFFFFACUUp6UnSgAxRR1ooAKOtHSj3oAM+tBoooAOtGeaD9KKAIe9LmiigkKKKKBhRR7UUAFLSUUAFLSUtABS0lBoABS0gpaACjPtRRTAQUooooAWj2o70UgCiiigAFFFFAwpaKKAFzSc0tJQAtFFFABS0fyooAKXNIKWgAoo70UAHSloooAMe9SQQyTSCOJC7t0UVNYWU19cCCBMlupP8Nd9o+j2+mRfKN0rfecjmtKdNyd+hxYvGRoKy1fb/MxtK8KAESagc9/LXp+NdPBbxW0QjgjWNB0AGBUtLXXGKitD5+tXqVXeTF4opKMgd6ZkLRTdwHejevrQA6jikDA9DS0AZOo6FY3yktHskP8aDBz/WuO1bQ7vTjuYeZBnh1HT616NTGRZAVYBlPbFRKmpHXh8bUove67HlBpK6jX/DvkhrqxXKfxRjqvuK5g8GuWcHFn0GHxMK8br/hhKSlIpKg6ApaKM0AJRS0n0oAO9FFFABQaKKACiiigAooooAMcUUUUAFJS55pKAFpMUUUAH1ooozQAdqSlNJ2oADmkpT9KTigQUUZox70AHaigmjrQAEmiiigA6UUUc4oAKO9HPWjnrQAd6M0UUAQ0tFJQSLRSUUAKKBRRQAUUUUDCiiigBaM0UUALRRRQAneloooAKKKKACl6UlFAC0Ud6KACijH0o/GgBaPwopMetAx3HSjPtSUtAB7YFFAooAWikooAWlpOaWgAooFFACipIY3mlWJBlmOB71HXS+DrESTPeSDhPlQe/erhHmZhiayo03LqdFo2lx6ZahMBpGA3t6mtIdabmnA12JJI+WnJzk5N3uOFGfWmkjGaimmRELyMFVerGmJIkL+lY2seJNP0oFZ5C83aOPk5+vaqmoalPdAx2rNDF3b+Jv8ACsX+yombc43E9c96xlVXQ1jSfUqX/jnU5sizijtk7EjzGrLHiHXnk3NqE34AD9BgVtPoNv8AeQbCfSiLR1jbP3qh1WX7INP8SazHzNIs4/6aIM/mOa6vSvENvfMsUmYZyPuE53fT1rnPsu35dv6VTubMkhkOCOlTGs76jlSVj0hXDU6uR0DXZBILLUiQTxHMejex966xHzwa6otNaHO04sU8iuK8T6N9nc3luv7pj+8A/hPrXbdqhniSeJ4pACjDBB70SSkjTD15UZqSPKzR3q1qVo1lfS27E/IeCe4NVa4WmnY+qhNTipLZhSfhS0lIsKKKKACiijvQAUGjFFABRRR2pAFFFFAATRj3pKPwpgLRSUtIBKO1HFFMAooxRQAZpKUikxQIKSlIHrSYHYmgAoOPSgD3FGPf9KAAiijaPU0HHqaAA0mRRtHvS8elACZB70Ail4x0owMdBQAmR68UAj1pcj0FGeOlACEiilz7UZNAENH4UUUEi5opKKAFooooGFFFLzQAdqSiigQUtAooGFHajvRQAuaKPxooAKKM0UAFLmm5x1pRmgBaKKKACjAxRRQAtFJiloGFLSUUALiiiigApaSigBaKBS0AFHeigUAKOtej6Hbi20qCLGDty3rnvXn1lGJbyCMjIaRQfxr0yPhQBXRQW54+ay0jFepITSjgZpo5NDN2FdB4wy4nSGNpJDhVHNcxe3sl7JuY4jU/KnYVLq96bi48pD+6jPH+0e9Z+TXPUm9kdFKGl2ToRnBqdVJPA4qKJQvzMOfSrAPoMVkomjYpj46UbPUHinjNLn86rlFzERQdxUEttu+ZeDVzrQVwuRijkHcxZohyrrmug0LUDNH9mmbdLGPlYn7w/wAazrqMSDgYI6e9UopHglEiE70PFEJOLFKKkju0bIxSEc4qtbTCeFJU6OAfpVnque4rrWupyNWdjkfGdsRJBdAcMNjfzFcsa7zxTC02kSbV5jIb8q4PpXLXXvXPoMtnzUrdmFJRRWJ6QGiiigAxRRRQAfjR+NFFABQKKMfhQAUUUUgA0lL3pKYAKWk+lFABRR7UUAFFFFABSHNFHagA5pKWkxQIM+1HFFGKADI9aOPWikxzQAvHrQcetIRzSYoAd8uOtGQe9JgUmKAHZX1oyvrScUmKAHZHrRkep/KkpDQBHRQKKCQooooAO9LSUUALiiiigYUUUUAFLQOlGaADNFGaKAClxRScUALiiiigQvaikooGLRRR3oAKKM0fjQAUtHej86ACijiloGFFH0ooAKMUUZoAUCiij8KAFooFFAGp4fhM2rRZziPLn+ld3G2a5Xwnb/LcXJHPCj+tdRFzXZSVonz2YT5qrXYsA/JmqGq3X2ayLKcPJ8q47Z61dJwuK5vXZzJeiFekY/XqaqUrI4oK7M/nPTNTxRbm3HoOgqOEBj8x4HWrYkjUAA//AFq5lHudEpCgAcYzT1B7dKiMo/hxz70JNhuaelxFoD5cCjHPpSRyLtzTi69jzVqwh6qcZzSlcjPSo0lCtg9KkWRGOMgY9aYtSvOn8S/jWZcptbcOh61sOoYkg1VniBUgjg/pWcolqRd8PXG6CSAnlDkVtI3auR06ZrS/Qnox2t9DXVKea6KctLGFVa3HTKJFaNhkMpU+9ea3tu1peSwN1jbGfbt+lelH/Wp9a5DxlaCLUI7leky4P1FRXV4nZltXlq8vc52kpaSuQ+iCiiigA7UUUUAFFBo70AFHNFFABRRRQAlLRSGgANHeijNABQetFFAAaKKKAA/SkzxS96SgAoNJijvQIXtSUUYoAKOfWjtSUALk+tJz7UuaT60ALzSc0UCgAopaKAEpDS0UARUUUUEhRRRQAUtFGaAD60UUdTQAUUUUAFL2pKKAF70UUUDCloopgFFFBoAKWkpe1IBKUUUUAFFFAoAMUvekooAXvS0lFAxe9GaPqKKAA0UUdqAFopKWgBRRRT4UMkqIOrNimiZOyudv4etvI0NCRzId5/GtGDvT4olis0hToqbR/KmQfexXctkfK1JOc231ZNIwVdxPCjmuGknlubiSXGPMYnJ/Suw1OXyrCdgcHYQPx4rlIwFYYwMHnNRUY6a3Awsicbie9UporstlAQPY1fe5G/ZGpZu/PC/WnLNADtuL6GM/3Rjj8zWRZlCS6h+9uI9DzU8V+7HDA5rQkVGUtFKkwxyMdfx6VSljjYbkGBn8RUtNFJpl6CYMmc81MZAOTzVC2U4+U1cWMt1qU2VoRzXYQdenaqjam4O1VOfrT7qIK2TkZqsrIrcLuPZRTTdwaVidLu7dvk3N6YWrqNcMuXVlJ96bbM4XOIxx0Lc/yqY3W04lTA/vK2cf1rRPQye5WuMopYg4X0rqLGcXFpFLnO5OT79/1rCkCSx5G1gR165FX/D7f6D5eeI34HoD/wDXNaU2rk1L2NjrKlZXi22E+kGQDJhbcDWqv31PpTrmJZ7aSJ+RIpU1pKN0RSm4TUl0Z5aabUkyGOV0YcocGo689qzPrIyTimHeig0UFhQc0UUAFJQaKACijiikAUdqKKYBRijNFABRR3ooAKKM+1HSgANJS0lABQc0Ume2KADmijPtQTQIM0ZoooAOaM0ZpKACikox70AKDRRR+FABRRR3oASjNLzRjmgCKikHSloJCikz6UtABQKM0ZoAXFFFFAwoopO9Ah3akopaBiUopKWgA7UCijNAC0UUUAL2pKKKACiil70AFFJ9KXNABRRRmgBaKQUtAwFLSUuaACjtRmjNAAKWk/KloAWrelDdqdqPWRap1c0pguqWx9JFqo7mVa/JK3ZnoG8qSvY0kP8ArsUjnD5pY/8AW59RXefKPcq68x/s1wO7LXIzSSof3aFs9/Sut14brEL/AHpKxkh+XcFzmsKm5tTehzkYuZ7lY5yYYGJ3EN96snxFE1tqO2GJVjZRtzyD68n3rtXSME5UZ9xVOeGCXhoEIHTK5qYzUSpJyM/w3aGfTJppB9nIY+WyEj8MHOeat6e08/nR3CEMnSQDh/8A69XYZnRPLQBVHRQoArQt4JJ03OcCk5JjUXEi0u3LDBGa1WgCxZ2jNEEQjbAGBVm4Hy7fapjJA7nMahC7NuB4zWRYM1zeSLhhDGCTg4aT0+grrri0Eq4U4Oaxp1e2kIKLnsxUc000ncNWrHC3F7M1zIpSXByOZSSp+vTG7/DNdHHDdW2mw3cDuQVy8cjZyPx71bNnZT3HnzWsZk7kd/6VdEMcuMl2A6KzZAq3NNEqDTuV9PvldducbuiMMEGtrw/L/pE8ZP3sMPw4qtFZoUI25PqRU2lx+TquOzKf8aUH7yKnazOmTG4E1IG3HpUI+7UsX94966Wcp5zrihNZu1x/y0JrPq5q8nm6rdPnO6Vv04FU81wS3Pq8MmqUb9kHWiiipNwo70fSkoAKOaM0E0AHIo5oo5oAKKKKACiiigAoozRQAUUUlAC0lFFAB+FFFHegANJ2o9qD9KBBRiijFAB+VJ9TRxSHGfagBeMUlLxSZHpxQAv40fjSZye1BPvQAucUUn0paACk70dqOooAhooo60EhmlpKX8KAFo7UUUAHeiiigAozR2ooGLRSZpfegAooooAWgUlFAC96M0UUALRRRQAUUgpaBh7UUUtAAKKKKACiijigA7UtJS9qAClpKKAFoFAooAOakhcxyo4/gbNR0tCFJXVj0dXWRA6HIYZHvmnxH96KyfD1z5+lopPMR2H8OlasZxIPQ16EZXSPlKsHCpJFfWRuihUd3qtFFuHTgCrOq/MYF9zRH8qgVjU3HHYa1hFIuCBVV9FUnKtxWmGA568UGQCsrFpsz4dJijO5jkirLbY044Hpim3N55SZxketRx75E3MQSe3pSkNX6liE7jnsOlTT5z71TimSI8uMg+tWHmWRQd657ilFMfUb1OaZJaxzrtcZz7UpywJQ5I6YqOO5GdrjBFXfuTqVzo6B8r0/KpotMjTqBmr0Thh1yakONtNWE2ym1vs+6BiqwUR6hA4GMkj8+K0WOBz1qjOf30JHaQU1ug6GwBuwO3ei8nW1sZZ2PCITSxcnFYvjK6EWnpbA/NMensOTW8nZMilT9pUUV1ZxLMS+48kmm0daK4D6uKsrBSd6UUlBQUUUUAFFFFAB+FFFHtQAUUUfrQAdKKOtIaACiij9aACiik70ALRRSUAFHNFFABR9aKKBCd6XNJRQAfWk70GgE0AHFLgdzSc+tFAC8UnFFFAC0maOKKAAmjPFBooAhpaTFLigkSlFFFAC8UUUUAFFFFABRRRQAUtJ2ooAWikpaACiiigApaTNLQMM0tNpaAFopKO9AC0UUvagAooooGFFHSigQUCgUtAwoope1ABRRRQAoopKWgDa8MXfk35gY4WYcZ9a67IBU9wRXnUTtFKkicFDkfWu9t5xc2kc69GUGumhLSx4eZ0bSU0Gq/egb0LVXSbnk1Y1T5oIWHZ+fxrMLlTwaKujOGmro0GnwOvFQPcc9aqGRiOtM5Y8nH1rJs1SSHXLvK6qBkZ5qjealcQ20ixHEqg7QQcGtu2VQvTJqC4gRmyVU89xT5bhzK+xzem3+pvltQiVV7NyDWp9snlib7Oiu6jhWbrU5iTdtwrD0xxT4YgjMVTaPbtTcdQU1YztI1bVBcyR30UcQP3FH/662ZFZl88de4xQsUbNuIUkd6tgDydp54puKsJtEVvce9XDcZ6mstkKvuU5FSq/GKWqB2ZckmA6mqzEtPAv+3/9eo2Yt9Kfb/NdQgfwkmrjuhNJI37fhCx7VwHiO++3atIwP7uP5E/D/wCvXW65fjT9HdkIEsmVT6157zRXlpY7Mso3k6j6aIKKKK5T3BDRS0lMAooooAKKO9FABRRRSAKKKKACg0UUwEooooAKKKKBCUUGigYdaMUdutGaACkNL19KPrQIb+FLR9KKAA+1JRRQACigUUAFFFFABRxRRQAUUUUAQ0vakpaZIUUGlpAFFFFAB3ooooAO2KM0UUAFFFFABRRRQAE0UUUCClzSUUDFzS03NFAC0tJmigBRS0maWgYA0tJSigAooooGFLSYpQKAClpKKAFoooFAB3paSloAWuj8LXe5JLRzyvzJn0rnKnsbl7S8jmT+E8/Tp/Krpy5ZI58TS9rTa+47e8z9hcHqjCswjcvvWvKUnh3IQVkTg/yP51hJIQ+09c9PStau6Z8/TXQlKcdKichDudsAVYDgLnrUcsIuPlHSsy2Z8viS3gkMaEuy+lVJ9cluGyAkYzx3NX7jSIEbzTGjnAyCoNRCz0tgFkt1V/TOM1aSRpCKZkyXszHc05Jz2qyL2SRELTHOOMn0qW50nTQ2E82M/wC+aINItJPlE7kD+8xwKauaqnFIfHq0kB2lkcDsx5q8niW1ZMTDyT7nrWc+m2UY4dnJ/hDGkGiQXRDPF+7XopPJ/GizInCCRuW93HOMowYMOMc1OvymsrTLMWjsq8KDwPStRiDzU3MB3Gc57dKsaehe5ZuyLgfjVTdxkmtTTYjHb7jwXyxz2/yKumru4p7WOS8R3/2zUmVT+6hyqe5HWsmnSHc7MTkk9T3ptYTk2z6HDwjCnFLsFJS0VJuJRS0hoAKKKKACijFGKQBRmgiigA70UGjFMQUlLSUDCigiikAlLSUc0wCjFFFAgOKKKOvekMKKOKDgUxCcCig4ooASijNFAB0ooo/GgAooooAKKKKADj1oo6UUARUUlLQSFLSUGgBaBSZooAWiikzQAtFJRQIWkzSUGgAooooAKCaKKAFpO9H0ozzQAvNLTaUGgBaBSUtAC5pabSg0DF70tIKM8UDHUdaQUuaAAUtJR2oGLRRR7UAL+FHXtSUtABS0gooAdRSUtAHWeHrwXFh9mYjzIenPUdqh1GMxXHmAcSH8vWuet55LaYSwttZemP5V10Y/tLTUkdcGRecDpXTGXPG3U8PF0PYz51szMSYsMdKvW2AM+tZZR4JikgIIPX1q5bzAjrWNmnZnPLVXRefDJg9Kzbm1RwdnB7A9q00w1P8AsqNx0zVCTaOdNtOvysm4fWnxWb7s+XjPXnFbwsgD1zUiWgAydo+lOKG6rM63tVUY2VdWIBcYwKsiJV59KjdgB1qtiG2ylKm1tw4OaiaTA54qW4lANQW8Ml9NsiBAH3mxwKmzb0GrJaliyjNzJkj5FPJ9a1dQuFstNmlY4KoQPqelPs7ZIlAUYRen+0a5vxbfmS4FkvCx4Z/qen6Vu0qcGKjB16qS/pHOmkoo7VxH06VlZBRRSUhinNJRRQAUdqKKYBRR3ooEFFBopDCjrRRTEBpDS8UnbpQMKOaMn6Un50ALzR9TSY9qB9aBAcetGR60cd6KQw4oNFHemIDR2pDRQAlLQRSUAFBxRRxQAUYoooAKOKKKACiijtQAUlLRQBDS+9JmiggXvRSUtABR2opKBi0UUlABmjNFFAgopDSUALQaM0nWgAooooAXNFGaM0AFLTaXJoAUUUd6OM0ALS802lGKAHZopM04GgYCnCmiloGLRRRQMWikpaAClpO9LmgAooooAWl60gpCQo3MQAByT2oE2kh6AM4UnAJGa9DihEUKKowFUYxXnnh949T8R29sRmFSXP8AtY/pmvTNo29eldlGDirs8HMMTGpJRiZt/Yx3MfIwfbqDXOyJLZzbZBx2YdDXXnDdDVW5tkmTa6BgfUVU6akcUKjW5jQ3oB5PSrf2/t2qpPo7q2bd+PQn+tUpLa8iPzRsQPQVzOEkbRlF9TYN6WHBzT47xh1NYQklXgq2fpT1acngNz7Ukn2Ksjda7GOvNVJ7oL15NQQWV3MfmIQe9bFppUUJ3ON7/wB5ug/CtVTk9zOUoxKFpYT3Z3yhkiPr/FXQW9vHDD5caAADmkBSMcnJpyEyDcDge3eumMUkYTk5Cls/KOgrB8W2aS2iXiDDR/KSPTNaWp6hb6ZElxcnbEziMsBkLn/9VSSxxX+nyRB1eKZDsYHg5/8Ar0TXNFl0JunUjJHnNFOkQo5RhypwQe1NrzWrH1cZKSugpPpS0mKCgzRRig4pCCjtRn60Z9qBhijFGfekpgL+NHA6UnNGPXmgAopaSkIO1FFFMAoopOlABRRRQAUe9GaOlABRQfpRQAlBo/Ck5oABS0lAoAKDRRzQAfzooozQAe9FFFABRRQaAEooooAi70UUUEBR9aKKACjNBooAKKKSgBaQ0hNLmgBKCaKKACikzRQIWikzRmgBaKSigBaXNNBozQA7NGaSigB1AptOFAxwpRTRS0AOBpRTQeadQMWjNAooGGaWkpaAClpKWgYUD60dajuJ0gj3P17L60JNuyJlJRV5MdJIkSFnOAvWsW8v3nbapKxg8L61Hd3Ulw3znA7KO1VuK66VJR1Z4OMxzqe7Db8zU8MXZs/EdlL2aQIf+BfLXsnX5hyD1rw2xJ/tC2K9RKuPrmvcCGT5l6Gug80ZJGr8gkH/AGajaGQDh8/Val3qeSCDUc32huIJEUe/Wi4yBo5e4U1E0crcAL+JxUnk3oOSwf6sMVJ5NzjkqPoP/r0WKWnUq/Y2kOXKj6DP+FTJZwR8lufc4qZIJD94sfxAFWI4FXkKo9+9LlQczIY8DiNCfop/nUpKrgO+CeijqfyqcoCME8exoRUUfIAPoKrQkjECtyQQO+T1/wAKnChRgcAdqNwA4pvLdeBSEcF8SNRDPb6ch6DzX/kK57QfEl5osgVG8y3J+aE9PfB7GoPEl4b7xBezk5AkKJ9F+WsuqSA7LUrq0vbs3VlJujmUMVIwYz3BH1GaqZJrnYJngk3IcHv6VuWt0lwmV4YdV9K4q1Jp3PfwGKjOCg91+JMaD9KKK5z0w/CjH0oooAMe9FFFIAzxwKKKKYB+NHako/CgAooooAKKKKAEzRRRxQAUUUUAFFGaKACgUZpKADmg0UUAJiilAo6UAJ1o5zS4460mKACiijHvQAZooooAM0lLnjpSUAFFHNFAEQoooFBAUUetFAAaKKSgAzR1o70lABRRSZoAM0E0Gj8aBBRmk70UALRSUtABR2pKWmAUUlL1pAFFFFAC0uaQUooAWnA00GlFAxwpRSUtAxwo70gzS/jQMKKPwozQAv1NLVWW8jjGFO8+g6VRuLqeVsF9q+g71pGlJnHXx1Kl1+SNKa7ji4LBj/dH+eKx55XmkLMec8D0FNB9MY9KQnmuqFJRPGxOMnX06diNxkcVHU5AxURGOla2OMsaTJBFq9nJcnbCkyM57AA817ZFMkihlKurAYOeCDXhDjK4Ndl4D8QPC40q8fKEfuWJ+6e4oA9GaEdRyKYYD2NSRyZ4qTIxxQBVKSDoTSfvF71a4PcUFRSHcr7n704M1SlB6UbBTAaCTTwCaUADqaduAoAAvrWd4h1JNK0a5umIyqHYM9WPAq+WJ6HAHevOfiRqBee2sFPCjzX+vQUCOLjJZdzHJPXPenGmp0x0pw54qhAvLY6CrMbFWDISpXpiq2Cp4qZD8vvSeujKjJp3RqRagjHbMNp9ex/wq4rBl3IQwPQg5rBIDDrSRXEkB+RsHPPpXNPDp7HqUMzlGyn9/U6Cis+DUlYbZRg+oq9HIkg3IwYeoNc8qcluj1qOJp1V7r+XUcaTvS0lQbhR2oopAFFFFABSUUUAFB6UUUwCiiigAoopKAF60dqM80d6ACjHNAo6daADAxQcUE0ZFABgevWjikzSZpgLn60lFHWkAUUlFAC8fjSUUc0AGRRxiig0AFFGKQ0AR0CiiggKSlooASjNFIaACigmkzQAGjvQaM0CCkoNHFAB+NFJS/jQAUCijPegBaSiigApc0meaXPvQAYoxR+Ipcj1oABR9aOKARQA4fSnU0GlGKBjh9KXgU3PvTgaBi9aWq8l3HH8oO4+gqnNdSycZ2j0FawpSkctfG0qXX5IuzXUcXGdzD+FaoTXMkvBO0f3RUP0pvPWumFGMTxsRjqlXbRdkOLelRsxJ69aD0pOr9elanEL24opDRk0AGTnFMJ5xTjyaY/BoAQ+9LHI0EyTIcMhBFN7Z9aO1Aj2HQ78XunQzq2Sy8nNa6ncMg815z4CvjulsmPT50ye3evRLfG2hgLI5TquRTPtGOiH86sldwwRnNRG2wdzNgUDIxM7NhQB+tTKpK/Mcmo4JLf7R5QYlz7cVeEYFAEGw44FKIucmrAAHalxxSuBl3MrwbzIPlHRwOn+FeReJ7v7br9zMDkKwRfoOK9i1d0g025lkICxxlj9K8LncvK7t1Y5P1poQ3PFPTGM1FnmpIzztxVAPwGoHHSnClIpAKpzTZV+bcO9OGB3pWAZcZ57UMCIEGpY5HjO5DtPtUAz0pwpWvuVGTTujUg1DPyyj8Vq6jq67kYMPY1hA8e9SRyFfmRtp9QawlQT2PRw+ZVIaT1/M2+RSVQjv2VfmAfHWrMd3C5xkqfQ8VzypSj0PVpY6jV6/J6E2TS0mR1A4pcj0rM67oTNFGR6UZHpSADRRn2oz7UwCijPtRn2oAKMc0Z9hQPpQAYopc80m72FAAaQ0ufakz7UAJij3pSR6UmR6UAGaM0ZHoaMj0NAB+FJS5HoaOKAEooyPejIoAKP0oyPQ0UAFFHFHGaAEPIoxS5pOPegRF3ooyf8ijJoJDvRRk0UAFJRQaACkNFBJ9aAEoNLzSc0CA0Gj86TNABRzRk0c0AFLg9KTn1o59TTAXml5ptGPrSAdijHtSUnWgB2D6UYpMClwM0AKAPUUoAx1poxS8Z6UAOApQKhlmWPjG4+1VpLp2O0fKPbqa0jTkzmrYylSbTfyRbknSPjO4+gqlLcySnbnaP7o71HkmkJrpjSijx6+OqVdnZdkBNNJ7UE03gVscQvNITR70meaAELDFEeCNx6k0jDPeqxMqthDx6GgC33pCKhT7QwzlfxFNa4dDh0z9DQBNTGPzY7d6YLiM99p96euOueTQAGkHFKRQBQIvaJefYNXtrgnAVxvJGeOle0CORQpVlwRnIWvCRw1e1eGL4ajoNrNnJCbH+o4NN7AbCY25OffJpyNG6/IysD6c1UuXbb5ScbupFUTZybtyEqexqRmncWiOu5RgjpSW10GbyZD846E/xVXhF1GMGQkf7VJeRuyeYQA4P3l70AaRFITVSwuzNHslGHHfHDVac4HFAjm/HNyYPDk6g4Mny/n1rx9jzketekfEq4YWkEQOAXrzc0+gCdKdGctzQAOppwAHTimA4yBfvHGPeo3vI14B3H2pLiDzBuXJIHT1qiU+bpSbYy6J5JPuIAPc02RpxyxwPalgIC4qwOUxQIiTOMmpAeaQ8dqUGgY/oKUcUgO6gkUxDgcGh/lIYf5FNzTjhoyueR0pDJI7qSFsq2R79KvwXySDDgKT75rFZi2Fxk96fwnTOfrWcqcX0Omji6tJ6P5PY6IHjI5FFU9MmLwbTyVPf3q5uPtXFOPK2j6ShUVWmpBRijJ9BRk+gqTUKDRk+gpMn0FAC4pD1o3H0FLk+goASil3H0FG7PYUAJxSUu72pN3t+tABQaM+1BI9KAEopcg0ZHrQAlGRS8HvRgeooATijj0pcD1FHHqKAEozS8e1N/EUALSc0ZHrRketABmkpcj1o3D3oER9TRRRQSIaKUUhoAKSiigBKDRRQIT60fhRRQAlFGaKADHeiiimIKWkpaQAaQGiloAKUUlFMYtFAoFIBaKQUkjbYmb0FNK7FKVo3KDybpHbPBPH0phGRu9KjBP607cc+1ejFWVj5apLmnccCPXmmk0nQ+x6Uh5NMzDOT1opAaUdKACk/rR3o70ABNKoz1FMxzUowFoENY4Wqkp3cVNK+BioQNxxjk0DG28O9txHC/rVgqfTmnooRdo6Clzk80kBHtNJipeMc0zGKYhO1ehfDO9ZobqwJHykSJ/WvPcc1v+C742PiKHJwsuYmpiZ7AIhnJ5qQIPTn1oQhk3etOxUjG+XTWj3cHoKkGaCcdetICuIEPGMDtjtTBchJRBOcFj8jno1WOFXNZWrr5loVzg5G0jqDTA4b4kXPmajDbjpGCx/HiuLC+tbXieWSXWpBKwYxgKcd6ySKYDcHtTu1GMDijp1oAUcio5oRIdy8Hv71J0ozzzQBTTKttPBB71bjO6myxCQbgcMOh9aZE/OD1HWkhj2yKB7GnOM81H0pgSg4FJv5xTS21c0xTmgRNQWx3pmaa7cYHU0ALGckse9Kx7nk9qQYVcd6aeTSQzR0p9sxUnhh/KteuftHCXEbHjBGa365K8bSufQZXUvTcfMUUlLSd6wPSCiiigAopKOKACjmiigA4ozRj3ooAKSlpKACjijPrRQAcUmB6UtFACcUYHpRnnpRx6UAGKKOKPxoEFHeikoAXikoooAZSUvaigkKSlNJQAlBoNFACUUUfhQIQ0HFFJQAUUUUCA0UUUwCij8qKQBmlpKWmAlLRRQMO1KKSloAKhuztt298VNVS/bEarnqaqmveMMVLlpP0KWaMnbTeopM9q7z5kcxyM+lJnPNBNMHp6UxEoo9ab0pwoEBJpvU80En0pO+KAHqKV2wKBwKhkb5sZoGMY5PtToVwu716UwipIn3KB6UASdfpSnGaTPFLmgQcY4o60fhRzmgBODTo5GimSRDgocgjtjpSH1oFNAe36Fei90uC4BB3IM+1aQIxXBfDvUA1lLaO3MbZH0Nd2rgjg1DWoD6jk6mlDCkkPegBjtxisvUWzsXt3rQc81k6o/lw3E7cCGJn/IUxM8o1OYzajcyE53SMaqjrmnPlnLHkkmk7UxhRzRRz9KAENGO5pcelHSgBkjbULe1VEba3XrVi4IUBfWqzLjkUmMuKwIprDmo4nqYjcKYhjnMdIDxSsPkxTOtAEg9aaOZMenWjO0URDcNx6saBjnPNIOvNI3LUo4FAD1OD1roYm3xI2fvCucB5rc0591qF7qSP61hiI6JnqZZO1Rx8i1RRn8aSuM94WkpaTtQAtFJRmgA70UZooADRRRQAlBoooAXvSUUUAJS0ZpKADvQaKOaBBig0d6SgA6UufypKKAFz7UlFJmgBtFFJQSLSUUUAGKSlpDQAUlLSUCDtSd6WkoAOKSijmgQUUUUwCjiijFAC0UlFAC96KSlpAFFFAoGKKz9Rb5lXPQVfrLv23XB9q2oL3jgzGdqVvMiT7vNNbrkUqHilI3Diuw8AaMMtJnD/AFpOQ3tQxBGR1FMB4NPqIHIpQcsRQArH0pE5oNOT1oAczYXrVcnJqSQ9qixzQAoGRQMxyZ7N/OnqOaJE3LgDntQA8YIp3Soom3Jg9V61J1oEL1ozRSdOtAC5oB/OkooA6LwXc+VriR5wJlK/j2r1OBW2ZJ5FeJWFw9reQ3CdY3Dgete22cglt0mQ5SQKVPt1o6AThjnBFOc/JTtoAz1pZFVl49am4yuFJ+lYPi1/I8N3rA4LAL+ZxXS7QBwK4v4izmLSIIM4Mk3P0FHUDzY0gpT16UnNUIXr0paAKMHOKAHDA+lHvSdKa7BULE9BQBVn+abA5xTSvFOjzu3HqTTyuVzSYyAZU1Oj/L1qJl4pUPahCJWOVNRr60/Pb1FRg4FDGJKSRtHU9KlX5Vx2AqEfNL9KmHTmhAJjJooPAoHrTAUH5ua1dKfl0PTAIrLHWrmnPtu1B6MCKzqq8WdODny1l6mzRR7UVwH1IZo6mjNFABRRR3oAKKKSgBe1FJS9qAEIoozSc5oAPelpOaM0AFHej6ig/SgQlFL17UlABRxR1ooAMjpRxRSZoAKKPpRQIZS9RSc0UCCiijNABSUdKKACkNLSUCA0h60tJ0oAKSjNGaBBRR3ozQAUUdqKYBRRR3oAO9L2pBRSAO9LSClpgFY1026Zz7mthjtUn0FYkhy+TW+HWp5eZy91IWPk/hSltvWmoeaRxnvXUeMOyGHWmE7TTCxU+1LuDdeaAFBxxSxksxPpTHwORT4Oh96AH4+fpT87RSL1zTZDximA1zk00daac05RQBItPFNHFOAoAjcFH3Do3WpOaUqGXB5BpiZ+63VaAHe9Jml6U00CFGaXqfam/jS0AOXIOa9e8DXv27w5EpPzwExH6DpXkANd58Mr4pfXFi33ZVDr+FJ7AeiqrHqAPpSgYGDUlIelSMTGFrzP4k3O7Uba27Rxlj+NelucLXjvjS4+0eJ7rByIyEHtjimtwMLNHTpSGjrxVALn3ozzSdqTIoEOycdaguH+XaOpqU8c0un2U2pX6wQqSSewz7D8SaAIYY2b5VUsT02jk1bFjcsv+rIwOhYD+Zr0zSPB8NjpzySJFNdFMorfMmcd/wC9V5WvY5YFFnDCnzZ5AToCvHB65HNSM8fntZ4hukidQf4ivf61U+61eyT2ltceTHeWijfuMkzIEIAA7jHqfXpmuN1zwzFLavqOlv5kGfvcDb06gfXqKLgciDxUZ4NPKtG5RwQVPIPUGo3+9imARjvUo+7UaD2qRj8lJAN6nAp/QUxOTk0+qAUetSwtslRv7pFRdsU6hq5UXaVzo8559aKitmL28bZzlRUtebJWbPracuaN/IKKPxo9KRYZo6UUlABRRRQAUGik9+1ABR/OiigQZo60UlACmkoooAKM+9GKKADPNHSkooEGfajtRRQAGkopKBCUZpOtFDAWkooJoAKKSigQZozQaSmAUlFGaAA0Zoo/GgQd+KOtHWjpQAUUUYoAKKKKADFFBNGaACjtRRSAZcHbA7e1YrcmtW9O2A+5FZR6110F7p4mZSvUS8hVODSnrTR1p2cmtkeaNdQRUJBFWB1o2hhyKoCqXP3SKsRfc980jxgHIFOThPxpdQHA8UxyTTj7Uw0wEAp4FN+lPFADx0p3UU0dOlO70AL2pjja2706/Sn0hxjFADTzTe9Kvy/Ke3T6UHrxQISlBpP5U6gBRmtXw7fHT9atbk/dSQbv908GsmnocNkGgD6DBzyKD0NZPhi8+3eHrOcnJ8sK31HB/lWsc4qBkcrBULHooOa8JvpmuL2edjkySM5/nXtHiC4+yaJez5wVhbH1IwK8QPJ604gN5+tApcmk4xVCDvQTQD3oOOtAEcrbU967jwFaRW+nzai8Mk7AYCoRkA9SM+i1wbktJt7CvRfCWyPQhPuUNEWxiVoyQQq9gc8r7ikxm5LPdQtHZWMkqSXQ3qJSGMEY/Hueg6VNFo9qqhpU8+WRC7PId7N+fPfmm2AB1+5eNdwjgh8tVOflwelabTbcKkTAdkPbt07VE20tB3M19OESBrFvJ8zI8r70b+oKnjn8Kt6XLb3XmeaojkiXyngONqfT1BqVSd+VjzIMgK2cj8+B1rLvYPL1OKN+t3BJFIBzzgsODxxilFt7iOG8daKmm6j5sH+pk+5g546Y/CuTcfMPcV6d4k01I/CMKuYH2Odhh6YK5/HkDNeZsORV9AFUUj9cU4Y20wnJ5qkA4DA+tOHXmm04DvQAtO70ylB70AbWmOWtdv8AdP8A9f8ArVus3Sn/ANYmeuCK0a4asbSZ9NgZ81FP5BS9qSisjsAZpaaaWgAopO9LQAUme1LRQIMUlFFMApKKKQBRRSZoEFHaloNMBKM0GikAUhpaQ0CEoopCaYCUdaSigQtJRRmkAdaM0lFABRzRSGgAo6UUUxBSe9KaSgAoooFIBaKPwo6UwCjpRRQAUUUUAFAoooAqag3yovqTWaRzV7UD86rntVJjxXbSXunzuOlesxtP96Z2p45WtDkF60AUgx0pelMCOVtop0ZzGp9c1HKNwqSMERAe1LqAGm9TTjzSAUwFAFOX1pKevSgB2OKMUtJmgQcZo70Gjv1oAjk67gOR+tOGGGc0p6Uxflbb27UDFpRRmjigQcCnA03rSg0Ael/DG8Ellc2ZPMbiRfoa7uvIPAF6LXxJEjN8s6mM/XqK9dz8ufapa1Gcx4/nEXhmZQcGV0T+teSnrXoXxMuD9jsrf+87P+XArzzOee9CAO1FJk5zRmqACeaa7bVzQTzUcpLfL6mgBIsn5j1Ndx4GvJBHNaJDHLJkNGrgEZHI6/VsVxcYCjGKt6feSWF5HcREgocnHX1/MGlYD09pbiznt7mdY4pRH5UwjIIjGfk6DGAcg+nFaHmmT5ush5YnphayLCVNQtBe6eu/zP8AX25wQxI2gc/w556jGKW33QIrW10qjnENwhO0duQM429M9BTTjbXcasbDLIivLKqtyOnr/nissNJNqoMZybWNmLMxG13+VRn6ZNWbiPVBbBpJIY42PWMGRiW6ADgc9s1DbQwzqLJLW4+zs58yRZRuY/3mHB4K4I5xUqTSd7fIbaKPiyKPT/DToYWheSbJzIXyQp5yea8tcjdiuz8e6xHdTR2cMjSpAuzeTkuR1JNcVnMmfQUIkefucUwc0N6Uq1QC45p4NNx3pT1oAXNKODTBTgaALunMFugM8MMf1rYrAtm2zxtnowrfrkrrVM97K53puPmL3pKM0ZrnPTCkozzRQAtFJ2ooAKO9Hej8aAEopeaQmgAzRRSZoEFFFFAB3ooooAKTNB60lMQUE0UhpABxSUGkpgFGabRyKQhaP50mTRmgAzRmjPNGaYgoo70hNAC0UlFAB9KDRRQAUUUUAKKPwpKKAFpKKOKAF70UmRS/hQAUCkooE2Z942Zz7VUbpU9w2ZnPvUBGRXfBe6j5ivLmqP1GjkU4fdpvQ0qZ6VRkLS9RSUopgNYcUqcximykKKbCd0Q+tLqBJ1o6Cij2pgKoyalHApqCnZoEBPHtSfSiigYUcZpKKBC9qY4JXI6jpTs0daBjVYEZFLTT8rezdPrTqBBS/jSUfjQBYs52truGdTgxurj6jkV7tbzpc2kc8JzHKgdfoea8Czj8K9e8EXovPCtvyC0OYn/CpYzlviXcB9XtoO0cOT9Sa4wnmt/xvN5vim77hdqj24rAPJoWwDTxQDS9aaeDVAP4xmofvS5HRacThd3pTYwduT1NAEg4HNLTc8e9FAjQ0vVLvSrlZrSVl2k5XPXPX/8AUa7ey8WaNe7muka3uJEKuy8Z429D7dK843CjI/iANKwz1648XaHBaeWJGlVUAGFA+nWuO1jxpm2a00xWjjct5jMcs2TzyMYz7VyBI9KYTRYBZXeVy7HJbqajQ8k0E4pF+79aYC5JNPA4po5NO9KAHAcU08mgnAwKbzmgBwp3QUg6UtADwSDnuK6BHDxhh/EK54HJrctGBtYz7Y/LiufELRM9XK5e+15E9GaTNFch7gufaikzxRQAuaSijNAC5o4pM0lAC0maKKBBRQaTNAhaSkzRQAueaQ0UGgANFFJTAOO9ITQTR1oAOtJQaDQIbn1oz+VJRQIWjvSd6KAFJ70nejvRQAUUUUAHSk4paKACk/CiigBaKQdKWgAooooABRRSdsUALRSdKWgApCQoLegpQKZN8sLn2NEVqROVotmXJ1JphFPY0yvRS0Pl5u8mxuKB1pT1pufmoJHUUNTSaYEdweOKLc/u8e9OcblxUUJwNp6g1PUC1nihBzk01TmngjHFUA/pSk0zPcUuc0AHSjNNJ5ozQA7NIev1pPejPNABS9KKTPNAA43Ljoe1Ih3Dnr3p3FMPyvu7N19qAH96KBRQAdK7v4Z34Sa8sHP3lWVP5GuEP61reFr0WOvwSOcBgUJ+oqXsBDrc/wBq1q9nByJJ3I/PiqI6Urks5bqWNGe1UtgDFNxTqMZFAiKTOzH940DpxSSHdLjso/Wl6UDF9qSkOKCaBCk00tSZppzQMQsc0pNMPLUZoAHPGPWl7Uwn5vpUnekAqincUgoJxTAQmgCkJyaetABinAUd6UCgBa19Of8A0Xb/AHSf8ayOtaWmH5JF9CKxrr3Tuy6XLWSL9HFJRmuI+iF/GjNJS0AKDSZHpRkUcUAHWg0UlABk0Z9aSg0xBxRSUZoAWkozSZ5oAWijNGaAD+VGaTvRxQAUdqTPNGaBAaKM0mTmgBtJmj60fjQIOc0Zo7UGgBfzpO9FFAB3ozRRQAUUtJQAd6KKKAAUd6BR3oAWiik7UALSUZpaAEzS0UUAFQ3RxAfc1NVa8OIwPerp/Ec2JdqT9DPJpCKUjmjFd582NIpvSnnimNmkA4800mjPy0lACE1ERtfPrUppkgyvHUUAOBxTw3FQKcind+tAE+6l3YFQ7iKN1AEoJLUvWoge+akFMB3Wjvmk6UUALR1o7Un40CDJ96CNy4I60vagfnQA1GONp6rTiaY4IO4Dp196dkMMg0DFzTSSrIynBVuMdqU03+IUmBLR3o4PWimId3pGcKufQUnFRTtxtHU9aAGrk/MepOafmmD0pe9AxSaQmg8UhNAATTTS0h6UANzzTc0E8fjTScCkwFU5YmpRUUY+WpO1JALnFITSE0YpgOUc0/oKQCngUwDvS0Y70CgBe9XtMbErr6j+VURVrT+Loe4NZ1fhOnCStWj6mrRRRzXAfTAaM0UdaYC9KM+lJRzQAp5pKM8dKMj0pAFJxRk9qOSaYCUewoopAL3pKKTgUwDiloyPSkoEHWgmjBo5oAKDRikoAKSlooAYaKDQKCQooooAMUUUUAFHaijNABR3o7UUAGKKDRQAUUUUALSYpaTFAC0mKMcdaKADHNLxSfSloATFVL48IKuVTvfvpWlL4jlxj/cspn8qQ06miu4+dDtTccU49PajrQBGB2NIaVhjmkB5pAIaaacRSEUAQ/danA0knrSA0gH0UmaM+9ADs1OpBXPqKrLU8fC49KYD6KTvSjvTAX8aO9J1oJoAKUdeKTr1oFACkZFRr8rbT0PSpKa67l46jpQAvX8Kb/GKUNuX37ihfv8A4UASCjvSCgUAKenNVj80m7tUsrYXHc1Eg4oAdRmgmkpALmkNFFMApDSmmn7tAERPNMJycU5jTFHzVIE68ClNHajFMA609RSAYqQcUALSik7UtMAoxSE0oNADqmsztuoye5NQA5FSRHbLG3o60pbM0oytUT80bdFH1pM15x9WnoFGaTiloAWj6GgYopAH40HrRSUwCjNJRQAUUUY96BBSUuPek/GgBaQ0UUAFFFJQApBpDRj3Io59c0AFFISe9HB6UCG/hRRRQAlLR3o+tAgx60UcetFABRRR2oAKKMUUAFFFFABRR3ooAKM0d6O9AAKMn8KWigApM0dKWgBMiqd798AelXP61SvD+8/CtKK944sc/wByysRSGlP04pDwa7jwAoA4pMilzQAjAYqMqVb2qXIpGwaAIjTSaV8DgUzrSAaRxTOQcVIajf1pMBc8UGmg804UAOXrU4qFBU3t7CmIcKUU2lzTGKDSd6PxooAd3pKB0ooELRSdaOaBjGwrbux605fvGhwGGD6U2AnBB6g0gJMcZpc96TtxSOdq59KYEUp3PgdBS9sU1Ou406kAneiiimAlGaKM0hBmkPSlzSHmmMruecUsY+amv1p8dT1AlpwFIKceKYC0uaZvANNL+lAEuaQuPWoS5NNJNFwJy9G+os0ZouBZVgeM1Ipwc+hqqmamQ54oKi7M6Dr+NFRwNugRu5WpOa897tH1VOV4L0Eoo70uaksOtFJ2pRQAfSjmjNHWmAn40GjtR1oAKTFLSc+tAgoxRz60En1oAKKMmigAzRRSUAFFFFACZopaT6UAJScUGigQZoo6nijFABRRzRQIPWiiikAtJS0UwEFFLRQAn0ooFFAC0mKKPoaACij6UUAAooxR0oAPxqjdkednPQCrxPftWPcy7pGI7mtqC1POzGdqaXmBYDqajaQetQM5PU0wk11XPFJzMBTTPUIUntTvLPfinqA/z6Qzk03YPSgqPSjUQF9x5oDimlQelNIIpDJiRTTgimZIpaBDehxTwaYeuaUGgCdBmpmGHx7VHbjLj9ae3+sP0pgKDRmkzQKBC0tHeigA/Gl96SlBpjDoaXtSUtADT0pIhwfrTjikjHy/jSAd1NRTEltoqYkKM9h3qsMs+40APUYFL2pe1JmgQhFJSmkoATtQaDSGmMKCaKDQBXcfNT4+BTZPv05ORU9QHbiKaXNOK0mM0AJkmgA07YfT9KXafQ07AMxS4p+OKQrRYQ3FKBRtNKvWkMf0p6HmminAUwNuybdap6ip6p6Yf3Lr6NVyuCovfPp8I+alH0EoopfrUHQJ3pc0cUdaACkpeaMUwEoOfSlwe2KCD6UgG8+hoz7Gl5o5piEz7Gkzx0pcmjJoATNGaXPrQc+goATg0UvHcUYHpQAlJS8e4pMdwaACijn2NGCO1AH/2Q==" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/320x400/2563eb/ffffff?text=Dinar+Dinatalia';"
+                                         alt="Foto Dinar Dinatalia Choiril Susanto" 
+                                         class="w-full h-full object-cover object-top">
+                                </div>
+                                <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-400 text-royal-950 font-extrabold text-xs shadow-md whitespace-nowrap">
+                                    Penyusun 03
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl mt-2 leading-snug">DINAR DINATALIA CHOIRIL SUSANTO</h3>
+                            <p class="text-blue-200 text-xs mt-1 font-medium">Topik: Profil Pekerjaan/Profesi Masa Kini & Masa Mendatang</p>
+                            <div class="mt-4 pt-4 border-t border-white/20 w-full text-xs text-blue-100">
+                                S1 Pendidikan Administrasi Perkantoran • Universitas Negeri Malang
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kalimat Perkenalan -->
+                        <div class="flex-1 p-6 sm:p-8 space-y-4 text-slate-700 leading-relaxed">
+                            <p class="font-bold text-royal-900">Assalamu’alaikum warahmatullahi wabarakatuh.</p>
+                            <p class="font-bold text-lg text-royal-950">Halo, Murid-Murid Hebat MPLB! 👋</p>
+                            <p>Selamat datang di pembelajaran Manajemen Perkantoran dan Layanan Bisnis (MPLB).</p>
+                            <p>
+                                Perkenalkan, saya <strong>Dinar Dinatalia</strong>. Pada kesempatan ini, saya akan menemani kalian untuk mengenal lebih jauh berbagai pekerjaan dan profesi di bidang Manajemen Perkantoran dan Layanan Bisnis. Melalui pembelajaran ini, kalian dapat memperoleh gambaran mengenai dunia kerja serta berbagai pilihan karier yang bisa dijadikan bekal untuk masa depan.
+                            </p>
+                            <p>
+                                Manfaatkan kesempatan belajar ini untuk memperluas wawasan dan mengenali potensi diri. Jangan ragu untuk terus mencoba hal baru dan mengembangkan kemampuan yang kalian miliki.
+                            </p>
+                            <div class="bg-blue-50 border-l-4 border-blue-600 rounded-xl p-4 my-2">
+                                <p class="font-bold text-blue-800 text-sm mb-1">✨ Ingatlah:</p>
+                                <p class="italic font-medium text-royal-950">
+                                    "Kesuksesan berawal ketika kita berani mengenali potensi diri dan mengambil langkah untuk mewujudkan impian."
+                                </p>
+                            </div>
+                            <p class="font-semibold text-royal-900">
+                                Selamat belajar dan tetap semangat dalam meraih cita-cita!
+                            </p>
+                            <p class="font-bold text-royal-900">Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==================== 3. HALAMAN PENGANTAR ==================== -->
+        <section id="section-pengantar" class="page-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-royal-900 to-blue-700 px-6 py-5 text-white flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl">Pengantar Pembelajaran</h2>
+                        <p class="text-xs sm:text-sm text-blue-100">Deskripsi Umum, Capaian, Tujuan, Prasyarat, dan Petunjuk Penggunaan LMS</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
+                    <p>
+                        Pada pembelajaran <strong>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</strong>, kalian akan mempelajari berbagai pengetahuan dan keterampilan yang berkaitan dengan dunia kerja dan dunia usaha. Pembelajaran ini dirancang untuk membantu kalian mengenali berbagai profesi yang dibutuhkan saat ini maupun di masa mendatang, sekaligus memahami peluang usaha yang dapat dikembangkan di bidang Manajemen Perkantoran dan Layanan Bisnis.
+                    </p>
+                    <p>
+                        Seiring dengan perkembangan teknologi dan perubahan kebutuhan masyarakat, dunia kerja dan dunia usaha terus mengalami berbagai perkembangan. Hal ini menciptakan beragam kesempatan baru yang dapat dimanfaatkan, baik untuk membangun karier profesional maupun menciptakan usaha secara mandiri. Oleh karena itu, penting bagi kalian untuk mengenali potensi diri, mengembangkan keterampilan, serta memiliki pemahaman yang baik mengenai berbagai peluang yang tersedia.
+                    </p>
+
+                    <!-- KOTAK CAPAIAN & TUJUAN PEMBELAJARAN (BARU) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+                        <!-- Capaian Pembelajaran -->
+                        <div class="bg-gradient-to-br from-blue-900 via-royal-900 to-indigo-900 text-white rounded-2xl p-6 shadow-md border border-blue-400/30 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-3">
+                                    <span class="w-8 h-8 rounded-xl bg-amber-400 text-royal-950 font-extrabold text-sm flex items-center justify-center shadow">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </span>
+                                    <h3 class="font-display font-bold text-lg text-white">Capaian Pembelajaran (CP)</h3>
+                                </div>
+                                <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+                                    Pada akhir fase E, peserta didik mampu menjelaskan profil pekerjaan/profesi (job profile) di masa sekarang dan di masa mendatang, serta peluang usaha di bidang manajemen perkantoran dan layanan bisnis.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-white/15 text-[11px] text-blue-200">
+                                Fase E • Kelas X Program Keahlian MPLB
+                            </div>
+                        </div>
+
+                        <!-- Tujuan Pembelajaran -->
+                        <div class="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 rounded-2xl p-6 shadow-sm border border-blue-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-3">
+                                    <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow">
+                                        <i class="fa-solid fa-list-check"></i>
+                                    </span>
+                                    <h3 class="font-display font-bold text-lg text-royal-950">Tujuan Pembelajaran (TP)</h3>
+                                </div>
+                                <ol class="space-y-2 text-sm sm:text-base text-slate-700">
+                                    <li class="flex items-start gap-2.5 bg-white/80 p-2.5 rounded-xl border border-blue-100">
+                                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span>Memahami profil pekerjaan/profesi di masa sekarang dan di masa mendatang.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 bg-white/80 p-2.5 rounded-xl border border-blue-100">
+                                        <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span>Memahami peluang usaha di bidang manajemen perkantoran dan layanan bisnis.</span>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-blue-200/60 text-[11px] text-slate-500 font-medium">
+                                Kompetensi Utama Pembelajaran Digital MPLB
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>
+                        Melalui materi dan kegiatan pembelajaran yang tersedia, kalian diharapkan mampu memahami gambaran dunia kerja, mengenali berbagai pilihan profesi, melihat potensi usaha, serta mempersiapkan diri untuk menghadapi perkembangan dunia kerja dan dunia usaha yang terus berubah. Pengetahuan yang diperoleh juga diharapkan dapat menjadi bekal dalam menentukan pilihan karier dan mengembangkan kemampuan yang sesuai dengan kebutuhan masa depan.
+                    </p>
+                    <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-royal-950 font-medium">
+                        <i class="fa-solid fa-circle-info text-blue-600 mr-2"></i>
+                        Sebelum memulai pembelajaran, mari kita pahami terlebih dahulu capaian dan tujuan pembelajaran yang akan dicapai agar kalian mengetahui kompetensi serta hasil belajar yang diharapkan setelah mengikuti seluruh rangkaian pembelajaran.
+                    </div>
+
+                    <!-- Prasyarat & Petunjuk Penggunaan LMS -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                        <!-- Kartu Prasyarat -->
+                        <div class="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-200 shadow-xs space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-royal-950">Prasyarat Pembelajaran</h3>
+                                    <p class="text-xs text-blue-700 font-medium">Bekal awal sebelum memulai materi</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-3 bg-white/80 p-3 rounded-xl border border-blue-100">
+                                    <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Mengenal ruang lingkup dasar bidang <strong>Manajemen Perkantoran dan Layanan Bisnis (MPLB)</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/80 p-3 rounded-xl border border-blue-100">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Mampu mengoperasikan perangkat digital (<strong>HP atau laptop</strong>) yang terhubung dengan internet untuk mengakses materi dan media interaktif.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/80 p-3 rounded-xl border border-blue-100">
+                                    <span class="w-6 h-6 rounded-full bg-cyan-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Memiliki kemampuan dasar membaca, menulis, berpikir kritis, serta bekerja sama dalam diskusi kelompok.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Kartu Petunjuk Penggunaan LMS -->
+                        <div class="bg-gradient-to-br from-amber-50/70 via-orange-50/40 to-blue-50 rounded-2xl p-6 border border-amber-200/80 shadow-xs space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-route"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-royal-950">Petunjuk Penggunaan LMS</h3>
+                                    <p class="text-xs text-amber-800 font-medium">Langkah-langkah mengikuti pembelajaran</p>
+                                </div>
+                            </div>
+                            <ol class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-xs font-extrabold shrink-0">1</span>
+                                    <span>Gunakan <strong>Menu Garis Tiga (≡)</strong> di pojok kiri atas atau bilah navigasi untuk berpindah antarbagian portal.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-xs font-extrabold shrink-0">2</span>
+                                    <span>Kenali profil dan topik dari ketiga penyusun pada menu <strong>Team Penyusun</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-extrabold shrink-0">3</span>
+                                    <span>Buka menu <strong>Sumber Belajar</strong> dan pilih kategori <em>Handout, LKPD, Modul, Storyboard,</em> hingga <em>Multimedia Interaktif</em> secara berurutan.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-xs font-extrabold shrink-0">4</span>
+                                    <span>Pelajari konsep pada <strong>Handout & Modul</strong>, lalu kerjakan aktivitas kelompok/individu pada <strong>LKPD</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-cyan-600 text-white text-xs font-extrabold shrink-0">5</span>
+                                    <span>Simak video pembelajaran dan eksplorasi <strong>Multimedia Interaktif (MPI)</strong> untuk memperdalam pemahaman.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-xs font-extrabold shrink-0">6</span>
+                                    <span>Akhiri pembelajaran dengan membaca refleksi dan pesan motivasi pada menu <strong>Penutup</strong>.</span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. HALAMAN SUMBER BELAJAR ==================== -->
+        <section id="section-sumber" class="page-section hidden fade-in space-y-6">
+            <!-- Header & Kontrol Filter Sumber Belajar -->
+            <div class="bg-gradient-to-br from-royal-950 via-blue-800 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-blue-400/30 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-royal-950 text-xs font-extrabold uppercase tracking-wider mb-2 shadow-xs">
+                            <i class="fa-solid fa-sparkles"></i> Pustaka Digital MPLB
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Sumber Belajar & Media Interaktif</h2>
+                        <p class="text-blue-100 text-sm sm:text-base mt-1">Pilih kategori sumber belajar dari Handout hingga Multimedia Interaktif sesuai penyusun materi.</p>
+                    </div>
+
+                    <!-- Filter Penyusun -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-royal-950/60 p-1.5 rounded-2xl border border-white/15 self-start md:self-center">
+                        <button onclick="filterAuthor('all')" data-author="all" class="author-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-500 text-white shadow transition-all">Semua Penyusun</button>
+                        <button onclick="filterAuthor('cahyana')" data-author="cahyana" class="author-btn px-3.5 py-2 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition-all">Cahyana</button>
+                        <button onclick="filterAuthor('dela')" data-author="dela" class="author-btn px-3.5 py-2 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition-all">Dela</button>
+                        <button onclick="filterAuthor('dinar')" data-author="dinar" class="author-btn px-3.5 py-2 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition-all">Dinar</button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Tab Kategori Sumber Belajar (Handout hingga Multimedia Interaktif) -->
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/15">
+                    <button onclick="switchResourceTab('handout')" data-res="handout" class="res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-royal-950 shadow-md transition-all">
+                        <i class="fa-solid fa-file-lines text-blue-600"></i>
+                        <span>Handout</span>
+                    </button>
+                    <button onclick="switchResourceTab('lkpd')" data-res="lkpd" class="res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-clipboard-question text-emerald-300"></i>
+                        <span>LKPD</span>
+                    </button>
+                    <button onclick="switchResourceTab('modul')" data-res="modul" class="res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-book text-amber-300"></i>
+                        <span>Modul</span>
+                    </button>
+                    <button onclick="switchResourceTab('storyboard')" data-res="storyboard" class="res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-film text-purple-300"></i>
+                        <span>Storyboard</span>
+                    </button>
+                    <button onclick="switchResourceTab('mpi')" data-res="mpi" class="res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-photo-film text-cyan-300"></i>
+                        <span>Multimedia Interaktif</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Sumber Belajar -->
+            <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== 5. HALAMAN PENUTUP ==================== -->
+        <section id="section-penutup" class="page-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-blue-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-royal-900 to-blue-700 px-6 py-5 text-white flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-flag-checkered text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl">Penutup & Apresiasi Pembelajaran</h2>
+                        <p class="text-xs sm:text-sm text-blue-100">Refleksi Akhir Program Keahlian MPLB</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
+                    <div class="inline-block px-4 py-1.5 rounded-xl bg-blue-50 text-royal-900 font-bold text-base sm:text-lg border border-blue-200">
+                        Assalamu’alaikum warahmatullahi wabarakatuh.
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-royal-950">
+                        Selamat atas Pencapaian Kalian, Murid-Murid Hebat MPLB! 🎉
+                    </h3>
+
+                    <p>
+                        Terima kasih telah mengikuti seluruh rangkaian pembelajaran mengenai <strong>Profil Pekerjaan/Profesi dan Peluang Usaha di Bidang Manajemen Perkantoran dan Layanan Bisnis (MPLB)</strong>. Semoga setiap materi, studi kasus, dan proyek yang telah kalian kerjakan dapat memperluas wawasan serta menumbuhkan kepercayaan diri dalam merancang masa depan.
+                    </p>
+
+                    <div class="my-6 bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 border-l-4 border-blue-600 rounded-2xl p-6 shadow-xs">
+                        <div class="flex items-center gap-2 text-blue-700 font-bold text-base mb-2">
+                            <span>🌟 Pesan Penutup:</span>
+                        </div>
+                        <blockquote class="italic font-semibold text-royal-950 text-lg sm:text-xl leading-relaxed">
+                            "Masa depan adalah milik mereka yang menyiapkan diri hari ini dengan keterampilan yang relevan, etika kerja yang unggul, dan keberanian untuk terus berinovasi."
+                        </blockquote>
+                    </div>
+
+                    <p class="font-semibold text-royal-900">
+                        Teruslah belajar, jadilah lulusan MPLB yang kompeten, profesional, dan berjiwa wirausaha!
+                    </p>
+
+                    <div class="pt-2">
+                        <span class="inline-block px-4 py-1.5 rounded-xl bg-blue-50 text-royal-900 font-bold text-base sm:text-lg border border-blue-200">
+                            Wassalamu’alaikum warahmatullahi wabarakatuh.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-royal-950 text-blue-200 border-t border-blue-900/60 py-6 px-4 text-center text-xs sm:text-sm">
+        <p class="font-semibold text-white">Portal Pembelajaran Digital • Manajemen Perkantoran dan Layanan Bisnis (MPLB)</p>
+        <p class="text-blue-300/80 mt-1">Disusun oleh Cahyana Dewi Ratna Cantika, Dela Anggrayni, & Dinar Dinatalia Choiril Susanto • Universitas Negeri Malang</p>
+    </footer>
+
+    <!-- ================= MODAL DETAIL SUMBER BELAJAR ================= -->
+    <div id="detailModal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-blue-100 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-royal-900 to-blue-700 px-6 py-4 text-white flex items-center justify-between gap-4">
+                <div>
+                    <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-1">DOKUMEN</span>
+                    <h3 id="modalTitle" class="font-display font-bold text-base sm:text-lg leading-snug">Judul Materi</h3>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-red-500/80 flex items-center justify-center text-white shrink-0 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 overflow-y-auto text-slate-700 leading-relaxed"></div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-royal-900 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors">
+                    Tutup Ringkasan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF ================= -->
+    <script>
+        // State Aplikasi LMS
+        let currentSection = 'beranda';
+        let currentResTab = 'handout';
+        let currentAuthorFilter = 'all';
+        const visitedSections = new Set(['beranda']);
+
+        // Database Sumber Belajar dengan Link Google Drive Asli
+        const learningResources = {
+            handout: [
+                {
+                    id: 'ho-cahyana',
+                    authorKey: 'cahyana',
+                    authorName: 'Cahyana Dewi Ratna Cantika',
+                    title: 'Handout: Peluang Usaha di Bidang MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/14zU91GLdSdYtFltd9AAgyHfwIXZbtK2b/view?usp=drive_link',
+                    summary: 'Handout resmi pembelajaran materi Peluang Usaha di Bidang MPLB.'
+                },
+                {
+                    id: 'ho-dela',
+                    authorKey: 'dela',
+                    authorName: 'Dela Anggrayni',
+                    title: 'Handout: Membaca dan Menemukan Peluang Usaha Jasa Perkantoran',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/11woBf3M-u_6GcF70qGHJL_3WCIxMwZqr/view?usp=drive_link',
+                    summary: 'Handout resmi pembelajaran materi Dari Masalah Jadi Peluang Usaha Jasa Perkantoran.'
+                },
+                {
+                    id: 'ho-dinar',
+                    authorKey: 'dinar',
+                    authorName: 'Dinar Dinatalia Choiril Susanto',
+                    title: 'Handout: Memahami Profil Pekerjaan/Profesi Masa Sekarang & Mendatang',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1SbQQqtYuTswhd36T6wCQc3uTJ_0XHCLT/view?usp=drive_link',
+                    summary: 'Handout resmi pembelajaran materi Profil Pekerjaan/Profesi Masa Sekarang dan Mendatang.'
+                }
+            ],
+            lkpd: [
+                {
+                    id: 'lkpd-cahyana',
+                    authorKey: 'cahyana',
+                    authorName: 'Cahyana Dewi Ratna Cantika',
+                    title: 'LKPD Project-Based Learning: Peluang Usaha di Bidang MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1lD9iV6PX37jqTKYpCN9F6Tse7d-DrcAQ/view?usp=drive_link',
+                    summary: 'Lembar Kerja Peserta Didik (LKPD) berbasis PjBL untuk materi Peluang Usaha.'
+                },
+                {
+                    id: 'lkpd-dela',
+                    authorKey: 'dela',
+                    authorName: 'Dela Anggrayni',
+                    title: 'LKPD: Dari Kebutuhan Kantor Menjadi Peluang Usaha',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1slGX2srf2q1E2G4cRcaG7aw38QDpJUlF/view?usp=drive_link',
+                    summary: 'Lembar Kerja Peserta Didik (LKPD) materi Dari Kebutuhan Kantor Menjadi Peluang Usaha.'
+                },
+                {
+                    id: 'lkpd-dinar',
+                    authorKey: 'dinar',
+                    authorName: 'Dinar Dinatalia Choiril Susanto',
+                    title: 'LKPD: Memahami Profil Pekerjaan/Profesi Masa Sekarang & Mendatang',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1MA2c5IsFaY7GltN9ZIzFcalh1dFwP3IC/view?usp=drive_link',
+                    summary: 'Lembar Kerja Peserta Didik (LKPD) materi Profil Pekerjaan/Profesi Masa Sekarang & Mendatang.'
+                }
+            ],
+            modul: [
+                {
+                    id: 'mod-cahyana',
+                    authorKey: 'cahyana',
+                    authorName: 'Cahyana Dewi Ratna Cantika',
+                    title: 'Modul Pembelajaran: Peluang Usaha di Bidang MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1T6YrGUofaTA1HXYCMFkoPozNdEhRVWkv/view?usp=drive_link',
+                    summary: 'Modul ajar lengkap materi Peluang Usaha di Bidang MPLB.'
+                },
+                {
+                    id: 'mod-dela',
+                    authorKey: 'dela',
+                    authorName: 'Dela Anggrayni',
+                    title: 'Modul Pembelajaran: Memahami Peluang Usaha di Bidang MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1B3beOJfCeO4iTXCS3amMXCtC4ayWmJHH/view?usp=drive_link',
+                    summary: 'Modul ajar lengkap materi Memahami Peluang Usaha di Bidang MPLB.'
+                },
+                {
+                    id: 'mod-dinar',
+                    authorKey: 'dinar',
+                    authorName: 'Dinar Dinatalia Choiril Susanto',
+                    title: 'Modul Pembelajaran: Profil Pekerjaan/Profesi Masa Sekarang & Mendatang',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/13N47uXca7KqbU9GIWzDkwPsQlf0Up1HN/view?usp=drive_link',
+                    summary: 'Modul ajar lengkap materi Profil Pekerjaan/Profesi Masa Sekarang dan Mendatang.'
+                }
+            ],
+            storyboard: [
+                {
+                    id: 'sb-cahyana',
+                    authorKey: 'cahyana',
+                    authorName: 'Cahyana Dewi Ratna Cantika',
+                    title: 'Storyboard Video Pembelajaran: Peluang Usaha di Bidang MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1WvAJhZVT0zOxJKoPe61GLdtHoOchPZLV/view?usp=drive_link',
+                    summary: 'Storyboard perancangan video pembelajaran materi Peluang Usaha di Bidang MPLB.'
+                },
+                {
+                    id: 'sb-dela',
+                    authorKey: 'dela',
+                    authorName: 'Dela Anggrayni',
+                    title: 'Storyboard Video: Dari Kebutuhan Kantor Menjadi Peluang Usaha',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1Ih-eVFKEYeyk_jJojYN2cE3zWE4gIrdc/view?usp=drive_link',
+                    summary: 'Storyboard perancangan video pembelajaran materi Dari Kebutuhan Kantor Menjadi Peluang Usaha.'
+                },
+                {
+                    id: 'sb-dinar',
+                    authorKey: 'dinar',
+                    authorName: 'Dinar Dinatalia Choiril Susanto',
+                    title: 'Storyboard Video: Profil Pekerjaan/Profesi Masa Sekarang & Mendatang',
+                    status: 'tersedia',
+                    statusText: 'Tersedia di Google Drive',
+                    driveLink: 'https://drive.google.com/file/d/1gn1aM55VUCSn5Ht9ldjRuJrXyigUgwD4/view?usp=drive_link',
+                    summary: 'Storyboard perancangan video pembelajaran materi Profil Pekerjaan/Profesi Masa Sekarang & Mendatang.'
+                }
+            ],
+            mpi: [
+                {
+                    id: 'mpi-cahyana',
+                    authorKey: 'cahyana',
+                    authorName: 'Cahyana Dewi Ratna Cantika',
+                    title: 'Multimedia Interaktif & Video: Peluang Usaha MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia',
+                    webLink: 'https://chy1004.github.io/mpi-peluang-usaha-mplb/',
+                    videoLink: 'https://drive.google.com/file/d/1UA5_yZskKeGCxjg1vflOJkL5WVWRtjYB/view?usp=sharing',
+                    summary: 'Media pembelajaran interaktif berbasis web GitHub Pages dilengkapi video pembelajaran di Google Drive oleh Cahyana Dewi.'
+                },
+                {
+                    id: 'mpi-dela',
+                    authorKey: 'dela',
+                    authorName: 'Dela Anggrayni',
+                    title: 'Multimedia Interaktif: Menemukan Peluang Usaha MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia',
+                    webLink: 'https://menemukan-peluang-usaha.my.canva.site/',
+                    videoLink: null,
+                    summary: 'Situs multimedia pembelajaran interaktif Canva yang membahas cara menemukan dan menganalisis peluang usaha jasa di bidang MPLB.'
+                },
+                {
+                    id: 'mpi-dinar',
+                    authorKey: 'dinar',
+                    authorName: 'Dinar Dinatalia Choiril Susanto',
+                    title: 'Multimedia Interaktif & Video: Profil Pekerjaan/Profesi MPLB',
+                    status: 'tersedia',
+                    statusText: 'Tersedia',
+                    webLink: 'https://velvety-croquembouche-4b2297.netlify.app',
+                    videoLink: 'https://drive.google.com/file/d/1LvQeLjGEDBNIhePp3ZfY031x_oZT_zEQ/view',
+                    summary: 'Aplikasi web interaktif Netlify dan video pembelajaran Google Drive mengenai profil pekerjaan masa sekarang, masa mendatang, dan perencanaan karier.'
+                }
+            ]
+        };
+
+        // Fungsi Buka / Tutup Sidebar Panel Garis Tiga
+        function toggleSidebar() {
+            const drawer = document.getElementById('leftDrawer');
+            const overlay = document.getElementById('sidebarOverlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                closeSidebar();
+            }
+        }
+
+        function closeSidebar() {
+            const drawer = document.getElementById('leftDrawer');
+            const overlay = document.getElementById('sidebarOverlay');
+            drawer.classList.add('-translate-x-full');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        // Toggle Grup Sumber Belajar yang Dapat Diciutkan di dalam Drawer
+        function toggleSumberGroup() {
+            const submenu = document.getElementById('sumberSubmenu');
+            const chevron = document.getElementById('sumberChevron');
+            const isHidden = submenu.classList.contains('hidden');
+
+            if (isHidden) {
+                submenu.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                submenu.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Membuka kategori Sumber Belajar dari dalam Drawer
+        function openSumberFromDrawer(tabKey) {
+            navigateTo('sumber');
+            switchResourceTab(tabKey);
+            closeSidebar();
+        }
+
+        // Toggle Grup Kategori Sumber Belajar di halaman Sumber Belajar
+        function toggleResourceAccordion() {
+            const body = document.getElementById('resAccordionBody');
+            const icon = document.getElementById('resAccordionIcon');
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                icon.classList.remove('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // Navigasi Antar Bagian Menu (Beranda, Team Penyusun, Pengantar, Sumber Belajar, Penutup)
+        function navigateTo(sectionId) {
+            currentSection = sectionId;
+            visitedSections.add(sectionId);
+            updateProgress();
+
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Tampilkan section aktif
+            const target = document.getElementById(`section-${sectionId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update styling Nav Pill Desktop
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow';
+                } else {
+                    btn.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-blue-200 hover:text-white hover:bg-white/10';
+                }
+            });
+
+            // Update styling Drawer Item Kiri
+            document.querySelectorAll('.drawer-item').forEach(btn => {
+                const isSumber = btn.dataset.drawer === 'sumber';
+                const baseClass = isSumber
+                    ? 'drawer-item w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-left transition-all '
+                    : 'drawer-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-left transition-all ';
+
+                if (btn.dataset.drawer === sectionId) {
+                    btn.className = baseClass + 'bg-blue-600 text-white shadow-md';
+                } else {
+                    btn.className = baseClass + 'text-blue-100 hover:bg-white/10';
+                }
+            });
+
+            // Render sumber belajar jika masuk ke menu sumber
+            if (sectionId === 'sumber') {
+                renderResources();
+            }
+
+            // Scroll halus ke bagian atas konten
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update Indikator Progres Kunjungan Menu
+        function updateProgress() {
+            const total = 5;
+            const count = visitedSections.size;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('progressBadge').textContent = `${pct}%`;
+            document.getElementById('drawerProgressText').textContent = `${count} / ${total} Menu`;
+            document.getElementById('drawerProgressBar').style.width = `${pct}%`;
+        }
+
+        // Switch Tab Sumber Belajar (Handout, LKPD, Modul, Storyboard, MPI)
+        function switchResourceTab(tabKey) {
+            currentResTab = tabKey;
+
+            const iconColors = {
+                handout: 'text-blue-600',
+                lkpd: 'text-emerald-600',
+                modul: 'text-amber-600',
+                storyboard: 'text-purple-600',
+                mpi: 'text-cyan-600'
+            };
+
+            document.querySelectorAll('.res-tab').forEach(btn => {
+                const icon = btn.querySelector('i');
+                if (btn.dataset.res === tabKey) {
+                    btn.className = 'res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-royal-950 shadow-md transition-all scale-[1.02]';
+                    if (icon) icon.className = icon.className.replace(/text-\S+/, iconColors[tabKey] || 'text-blue-600');
+                } else {
+                    btn.className = 'res-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition-all';
+                    const inactiveColors = {
+                        handout: 'text-sky-300',
+                        lkpd: 'text-emerald-300',
+                        modul: 'text-amber-300',
+                        storyboard: 'text-purple-300',
+                        mpi: 'text-cyan-300'
+                    };
+                    if (icon) icon.className = icon.className.replace(/text-\S+/, inactiveColors[btn.dataset.res] || 'text-blue-200');
+                }
+            });
+
+            renderResources();
+        }
+
+        // Filter Penyusun (Semua, Cahyana, Dela, Dinar)
+        function filterAuthor(authorKey) {
+            currentAuthorFilter = authorKey;
+
+            document.querySelectorAll('.author-btn').forEach(btn => {
+                if (btn.dataset.author === authorKey) {
+                    btn.className = 'author-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-500 text-white shadow transition-all';
+                } else {
+                    btn.className = 'author-btn px-3.5 py-2 rounded-xl text-xs font-bold text-blue-200 hover:text-white transition-all';
+                }
+            });
+
+            renderResources();
+        }
+
+        // Render Kartu Sumber Belajar Sesuai Kategori & Penyusun
+        function renderResources() {
+            const grid = document.getElementById('resourceGrid');
+            if (!grid) return;
+
+            const items = learningResources[currentResTab] || [];
+            const filtered = currentAuthorFilter === 'all'
+                ? items
+                : items.filter(item => item.authorKey === currentAuthorFilter);
+
+            grid.innerHTML = filtered.map(item => {
+                // Aksen warna per penyusun agar tampilan lebih berwarna & mudah dibedakan
+                const authorThemes = {
+                    cahyana: {
+                        topBar: 'from-blue-600 via-indigo-600 to-purple-600',
+                        pill: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+                        btn: 'from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700'
+                    },
+                    dela: {
+                        topBar: 'from-cyan-500 via-teal-500 to-emerald-600',
+                        pill: 'bg-teal-50 text-teal-800 border-teal-200',
+                        btn: 'from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700'
+                    },
+                    dinar: {
+                        topBar: 'from-sky-500 via-blue-600 to-amber-500',
+                        pill: 'bg-sky-50 text-sky-800 border-sky-200',
+                        btn: 'from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800'
+                    }
+                };
+                const theme = authorThemes[item.authorKey] || authorThemes.cahyana;
+
+                // Tombol aksi khusus untuk Mpi vs Dokumen Drive (Handout, LKPD, Modul, Storyboard)
+                let actionButtons = '';
+                if (currentResTab === 'mpi') {
+                    actionButtons = `
+                        <div class="space-y-2 pt-2">
+                            <a href="${item.webLink}" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${theme.btn} text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Buka Multimedia Interaktif</span>
+                            </a>
+                            ${item.videoLink ? `
+                                <a href="${item.videoLink}" target="_blank" rel="noopener noreferrer"
+                                   class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                    <span>Tonton Video (Google Drive)</span>
+                                </a>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    actionButtons = `
+                        <div class="pt-2">
+                            <a href="${item.driveLink}" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${theme.btn} text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>Akses File di Google Drive</span>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                const badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                const statusBadgeHtml = currentResTab === 'mpi'
+                    ? ''
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeClass}">
+                           <i class="fa-solid fa-circle-check"></i>
+                           ${item.statusText}
+                       </span>`;
+
+                return `
+                    <div class="bg-white rounded-3xl border border-blue-100 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between">
+                        <div class="h-2 w-full bg-gradient-to-r ${theme.topBar}"></div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="px-2.5 py-1 rounded-lg ${theme.pill} text-[11px] font-extrabold border">
+                                        ${item.authorName}
+                                    </span>
+                                    ${statusBadgeHtml}
+                                </div>
+
+                                <h3 class="font-display font-bold text-lg text-royal-950 leading-snug">
+                                    ${item.title}
+                                </h3>
+
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    ${item.summary}
+                                </p>
+                            </div>
+
+                            ${actionButtons}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Buka Modal Detail Bahan Ajar (Untuk cadangan jika dibutuhkan)
+        function openResourceModal(category, itemId) {
+            const item = (learningResources[category] || []).find(x => x.id === itemId);
+            if (!item) return;
+
+            document.getElementById('modalBadge').textContent = `${category.toUpperCase()} • ${item.authorName}`;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalBody').innerHTML = `<p class="text-sm">Silakan akses dokumen lengkap melalui tombol Google Drive yang tersedia.</p>`;
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSidebar();
+                closeModal();
+            }
+        });
+
+        // Inisialisasi awal
+        renderResources();
+    </script>
+</body>
+</html>
